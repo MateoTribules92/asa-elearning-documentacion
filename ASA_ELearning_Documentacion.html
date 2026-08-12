@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASA E-Learning — Documentación del Sistema</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+      --primary: #6B3FC8;
+      --primary-light: #EDE9F8;
+      --secondary: #8B5CF6;
+      --text: #1a1a2e;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --bg: #f8f7ff;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      font-size: 10.5pt;
+      line-height: 1.6;
+    }
+
+    /* ── PORTADA ── */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #6B3FC8 0%, #8B5CF6 50%, #A855F7 100%);
+      color: white;
+      text-align: center;
+      padding: 60px 40px;
+      page-break-after: always;
+    }
+    .cover-logo {
+      width: 80px; height: 80px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px; font-weight: 800;
+      color: white;
+      margin: 0 auto 32px;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+    .cover h1 { font-size: 36pt; font-weight: 800; letter-spacing: -1px; margin-bottom: 8px; }
+    .cover h2 { font-size: 16pt; font-weight: 400; opacity: 0.85; margin-bottom: 40px; }
+    .cover-divider { width: 60px; height: 3px; background: rgba(255,255,255,0.5); margin: 24px auto; border-radius: 2px; }
+    .cover-meta { opacity: 0.8; font-size: 10pt; line-height: 2; }
+    .cover-meta strong { opacity: 1; font-weight: 600; }
+    .cover-badge {
+      display: inline-block;
+      margin-top: 32px;
+      padding: 8px 20px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 30px;
+      font-size: 9pt;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* ── LAYOUT ── */
+    .content { max-width: 780px; margin: 0 auto; padding: 40px 48px; }
+
+    /* ── TYPOGRAPHY ── */
+    h1 { font-size: 24pt; font-weight: 800; color: var(--primary); margin: 32px 0 16px; letter-spacing: -0.5px; }
+    h2 { font-size: 16pt; font-weight: 700; color: var(--text); margin: 28px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--primary-light); }
+    h3 { font-size: 12pt; font-weight: 600; color: var(--primary); margin: 20px 0 8px; }
+    h4 { font-size: 10.5pt; font-weight: 600; color: var(--text); margin: 16px 0 6px; }
+    p { margin-bottom: 12px; }
+    strong { font-weight: 600; }
+    em { font-style: italic; color: var(--muted); }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 36px 0 20px;
+      page-break-inside: avoid;
+    }
+    .section-number {
+      width: 36px; height: 36px; min-width: 36px;
+      background: var(--primary);
+      color: white;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13pt; font-weight: 700;
+    }
+    .section-header h2 { margin: 0; border-bottom: none; padding-bottom: 0; }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+    }
+    .card-primary {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-light);
+    }
+    .card-success { border-left: 4px solid var(--success); background: #f0fdf4; }
+    .card-warning { border-left: 4px solid var(--warning); background: #fffbeb; }
+
+    /* ── TABLES ── */
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 9.5pt; }
+    thead tr { background: var(--primary); color: white; }
+    thead th { padding: 10px 14px; text-align: left; font-weight: 600; font-size: 9pt; }
+    tbody tr:nth-child(even) { background: #fafafa; }
+    tbody tr:hover { background: var(--primary-light); }
+    td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    td:first-child { font-weight: 500; }
+
+    /* ── BADGES ── */
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 8pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-primary { background: var(--primary-light); color: var(--primary); }
+    .badge-success { background: #dcfce7; color: var(--success); }
+    .badge-warning { background: #fef3c7; color: var(--warning); }
+    .badge-gray { background: #f1f5f9; color: #475569; }
+    .badge-blue { background: #dbeafe; color: #1d4ed8; }
+
+    /* ── CODE ── */
+    code {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 8.5pt;
+      color: #7c3aed;
+    }
+    pre {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      background: #1e1e2e;
+      color: #cdd6f4;
+      padding: 18px 20px;
+      border-radius: 10px;
+      font-size: 8pt;
+      line-height: 1.7;
+      margin: 12px 0 20px;
+      overflow-x: auto;
+      break-inside: avoid;
+    }
+
+    /* ── GRID ── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+
+    /* ── STAT CARD ── */
+    .stat-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-number { font-size: 28pt; font-weight: 800; color: var(--primary); }
+    .stat-label { font-size: 8.5pt; color: var(--muted); font-weight: 500; margin-top: 4px; }
+
+    /* ── REQUIREMENT ITEM ── */
+    .req-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      break-inside: avoid;
+      background: #fafafa;
+      border: 1px solid var(--border);
+    }
+    .req-check {
+      width: 22px; height: 22px; min-width: 22px;
+      background: var(--success);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 11px; font-weight: 700;
+      margin-top: 1px;
+    }
+    .req-content strong { font-size: 10pt; font-weight: 600; display: block; margin-bottom: 3px; }
+    .req-content span { font-size: 9pt; color: var(--muted); }
+
+    /* ── ARCH LAYER ── */
+    .arch-layer {
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .arch-layer h4 { margin: 0 0 8px; font-size: 10pt; }
+    .arch-layer p { margin: 0; font-size: 9pt; color: var(--muted); }
+
+    /* ── PAGE BREAK ── */
+    .page-break { page-break-before: always; }
+
+    /* ── LIST ── */
+    ul, ol { margin: 8px 0 16px 20px; }
+    li { margin-bottom: 5px; }
+    ul li::marker { color: var(--primary); }
+
+    /* ── PRINT STYLES ── */
+    @media print {
+      .cover { min-height: 100vh; }
+      .no-print { display: none; }
+      body { font-size: 9.5pt; }
+      a { color: inherit; text-decoration: none; }
+    }
+
+    /* ── DIVIDER ── */
+    hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+    /* ── FOOTER ── */
+    .doc-footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
+      font-size: 8.5pt;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PORTADA
+══════════════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-logo">ASA</div>
+  <h1>ASA E-Learning</h1>
+  <h2>Sistema de Gestión de Aprendizaje</h2>
+  <div class="cover-divider"></div>
+  <div class="cover-meta">
+    <strong>Organización beneficiaria:</strong> ONG Solidaridad y Acción (ASA)<br>
+    <strong>Universidad:</strong> Universidad Israel<br>
+    <strong>Proyecto:</strong> Vinculación con la Comunidad<br>
+    <strong>Tipo de documento:</strong> Especificación de Requerimientos y Funcionalidades<br>
+    <strong>Fecha:</strong> Agosto 2026
+  </div>
+  <div class="cover-badge">Documentación Técnica v1.0</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     CONTENIDO
+══════════════════════════════════════════════════════════════ -->
+<div class="content">
+
+<!-- ─── 1. RESUMEN EJECUTIVO ─── -->
+<div class="section-header">
+  <div class="section-number">1</div>
+  <h2>Resumen Ejecutivo</h2>
+</div>
+
+<div class="card card-primary">
+  <p>ASA E-Learning es una plataforma de gestión de aprendizaje (LMS) desarrollada como proyecto de vinculación con la comunidad de la Universidad Israel en beneficio de la ONG <strong>Solidaridad y Acción (ASA)</strong>. El sistema digitaliza y optimiza integralmente el proceso formativo que la organización lleva a cabo con comunidades vulnerables del Ecuador.</p>
+</div>
+
+<h3>Problema identificado</h3>
+<p>La ONG Solidaridad y Acción gestiona programas de capacitación en áreas como emprendimiento, habilidades digitales y liderazgo comunitario. Antes de este sistema, la gestión era manual: inscripciones en hojas de cálculo, entrega de materiales en papel, evaluaciones presenciales y seguimiento fragmentado del progreso. Esto generaba:</p>
+<ul>
+  <li>Pérdida de información de beneficiarios entre ciclos de capacitación</li>
+  <li>Imposibilidad de escalar el alcance de los programas</li>
+  <li>Dificultades para medir el impacto real de las intervenciones</li>
+  <li>Barreras de acceso para participantes con limitaciones de movilidad</li>
+  <li>Ausencia de datos analíticos para la toma de decisiones</li>
+</ul>
+
+<h3>Solución implementada</h3>
+<p>Un sistema web completo que centraliza toda la operación formativa: gestión de programas y módulos, inscripción digital mediante invitaciones, acceso a contenido multimedia, evaluaciones automáticas y manuales, analítica del progreso y comunicación interna entre participantes.</p>
+
+<div class="grid-3">
+  <div class="stat-card">
+    <div class="stat-number">10</div>
+    <div class="stat-label">Controladores REST</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">47+</div>
+    <div class="stat-label">Endpoints API</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">26</div>
+    <div class="stat-label">Páginas frontend</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">21</div>
+    <div class="stat-label">Entidades JPA</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">4</div>
+    <div class="stat-label">Roles del sistema</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">12</div>
+    <div class="stat-label">Migraciones BD</div>
+  </div>
+</div>
+
+<!-- ─── 2. STAKEHOLDERS ─── -->
+<div class="section-header page-break">
+  <div class="section-number">2</div>
+  <h2>Stakeholders e Interesados</h2>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Actor</th>
+      <th>Rol en el sistema</th>
+      <th>Intereses principales</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>ONG Solidaridad y Acción</strong></td>
+      <td>Cliente / Beneficiario directo</td>
+      <td>Digitalizar operaciones, ampliar alcance, medir impacto</td>
+    </tr>
+    <tr>
+      <td><strong>Beneficiarios (estudiantes)</strong></td>
+      <td>STUDENT</td>
+      <td>Acceder a formación de calidad, seguir su progreso</td>
+    </tr>
+    <tr>
+      <td><strong>Coordinadores de programa</strong></td>
+      <td>PROGRAM_LEADER</td>
+      <td>Gestionar su programa, evaluar avance de estudiantes</td>
+    </tr>
+    <tr>
+      <td><strong>Equipo directivo ASA</strong></td>
+      <td>ADMIN / SUPER_ADMIN</td>
+      <td>Visibilidad global, reportes, gestión de usuarios</td>
+    </tr>
+    <tr>
+      <td><strong>Equipo UIsrael (desarrolladores)</strong></td>
+      <td>Desarrolladores del proyecto</td>
+      <td>Cumplimiento técnico, mantenibilidad, entrega oportuna</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ─── 3. REQUERIMIENTOS FUNCIONALES ─── -->
+<div class="section-header">
+  <div class="section-number">3</div>
+  <h2>Requerimientos Funcionales Cumplidos</h2>
+</div>
+
+<h3>RF-01 — Autenticación y Gestión de Accesos</h3>
+
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-01.1: Login con email y contraseña</strong>
+    <span>Autenticación segura con JWT (access token 15 min) y refresh token (30 min / 30 días con "recordar"). Cookies HttpOnly.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-01.2: Login social con Google OAuth2</strong>
+    <span>Integración completa con Google OpenID Connect. Usuarios sociales se crean automáticamente con rol STUDENT.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-01.3: Recuperación de contraseña</strong>
+    <span>Flujo completo: solicitud → email con token seguro → restablecimiento. Token expira en 1 hora.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-01.4: Control de acceso basado en roles (RBAC)</strong>
+    <span>4 roles jerárquicos: STUDENT, PROGRAM_LEADER, ADMIN, SUPER_ADMIN. Cada endpoint valida el rol requerido.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-01.5: Cambio obligatorio de contraseña en primer acceso</strong>
+    <span>Los usuarios creados por administradores deben cambiar su contraseña al primer inicio de sesión.</span>
+  </div>
+</div>
+
+<h3>RF-02 — Gestión de Programas</h3>
+
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-02.1: CRUD completo de programas</strong>
+    <span>Crear, editar, listar y archivar programas. Estados: DRAFT → ACTIVE → ARCHIVED. Imágenes de portada opcionales.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-02.2: Visibilidad por rol</strong>
+    <span>ADMIN ve todos los programas. LEADER ve solo sus programas. STUDENT ve solo los programas donde está inscrito.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-02.3: Inscripción por invitación</strong>
+    <span>Coordinadores invitan estudiantes por email. El link de invitación es de un solo uso y expira en 7 días.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-02.4: Asignación de líderes de programa</strong>
+    <span>Los administradores pueden asignar y remover coordinadores de programas específicos.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-02.5: Registro de inscripciones</strong>
+    <span>Registro de fecha de inscripción, estado (ENROLLED/COMPLETED) y nota final por estudiante.</span>
+  </div>
+</div>
+
+<h3>RF-03 — Contenido Educativo (Módulos y Lecciones)</h3>
+
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-03.1: Gestión de módulos con ordenamiento</strong>
+    <span>Módulos ordenables con drag & drop. Cada módulo agrupa lecciones relacionadas temáticamente.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-03.2: Lecciones multimedia</strong>
+    <span>4 tipos de contenido: VIDEO (YouTube embed), PDF, TEXTO (editor Tiptap con HTML), ENLACE externo.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-03.3: Seguimiento de progreso</strong>
+    <span>Cada estudiante puede marcar lecciones como completadas. El sistema calcula el porcentaje de avance por módulo.</span>
+  </div>
+</div>
+
+<h3>RF-04 — Evaluaciones</h3>
+
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-04.1: Múltiples tipos de evaluación</strong>
+    <span>EXAM (calificado), SURVEY (encuesta, sin calificación), QUIZ. Configuración de fechas, intentos máximos y publicación.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-04.2: Preguntas de opción múltiple</strong>
+    <span>SINGLE_CHOICE (una correcta) y MULTIPLE_CHOICE (varias correctas). Calificación automática al envío.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-04.3: Preguntas de respuesta abierta (TEXT_OPEN)</strong>
+    <span>El estudiante escribe su respuesta. El coordinador califica manualmente asignando puntos desde 0 hasta el peso configurado.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-04.4: Historial de intentos</strong>
+    <span>Múltiples intentos configurables. Registro de cada intento con fecha, puntaje y respuestas individuales.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-04.5: Retroalimentación al estudiante</strong>
+    <span>Al terminar un examen: resultado por pregunta (correcto/incorrecto), puntaje total, porcentaje y comparación con máximo posible.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-04.6: Vista de resultados para coordinadores</strong>
+    <span>Listado de todos los estudiantes con su mejor nota, intentos realizados y acceso al detalle de cada intento.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-04.7: Calificación manual de texto</strong>
+    <span>Coordinadores asignan puntaje a respuestas TEXT_OPEN directamente desde la vista de resultados. El total del intento se recalcula automáticamente.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-04.8: Exportación de resultados</strong>
+    <span>Exportación de resultados a CSV con BOM para compatibilidad con Excel en español.</span>
+  </div>
+</div>
+
+<h3>RF-05 — Onboarding de Beneficiarios</h3>
+
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-05.1: Cuestionario de onboarding configurable</strong>
+    <span>Administradores configuran las preguntas del formulario de bienvenida. Los beneficiarios lo completan en su primer acceso.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-05.2: Datos demográficos</strong>
+    <span>Registro de nombre, apellido, teléfono y datos socioeconómicos configurables (almacenados como JSONB en PostgreSQL).</span>
+  </div>
+</div>
+
+<h3>RF-06 — Comunidad</h3>
+
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-06.1: Noticias por programa</strong>
+    <span>Coordinadores publican noticias y comunicados. Soft delete (marcado como eliminado sin borrar de BD). Vista paginada.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-06.2: Foro de discusión</strong>
+    <span>Posts anidados (árbol de respuestas). Cualquier participante puede crear posts y responder. Soft delete de contenido.</span>
+  </div>
+</div>
+
+<h3>RF-07 — Analítica y Reportes</h3>
+
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-07.1: KPIs globales</strong>
+    <span>Dashboard con: total de estudiantes, programas activos, tasa de completitud, evaluaciones completadas, top 10 programas por inscripciones.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-07.2: Historial de aprendizaje</strong>
+    <span>Cada usuario accede a su historial: programas inscritos, lecciones completadas, evaluaciones realizadas con puntajes.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-07.3: Actividades pendientes</strong>
+    <span>Dashboard muestra evaluaciones disponibles que el estudiante aún no ha completado, con fechas límite y intentos restantes.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-07.4: Perfil de beneficiario</strong>
+    <span>Los administradores pueden ver el perfil completo de cada beneficiario: datos personales, demografía, programas inscritos y resultados de evaluaciones.</span>
+  </div>
+</div>
+
+<h3>RF-08 — Gestión de Usuarios (Administración)</h3>
+
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-08.1: Gestión de usuarios internos</strong>
+    <span>SUPER_ADMIN puede crear usuarios con roles ADMIN o PROGRAM_LEADER. Solo emails del dominio autorizado pueden recibir roles elevados.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-08.2: Asignación y revocación de roles</strong>
+    <span>SUPER_ADMIN puede agregar o quitar roles a cualquier usuario. Cambios auditables.</span>
+  </div>
+</div>
+<div class="req-item">
+  <div class="req-check">✓</div>
+  <div class="req-content">
+    <strong>RF-08.3: Reset de contraseña administrativo</strong>
+    <span>Administradores pueden resetear la contraseña de cualquier usuario, generando credenciales temporales.</span>
+  </div>
+</div>
+
+<!-- ─── 4. REQUERIMIENTOS NO FUNCIONALES ─── -->
+<div class="section-header page-break">
+  <div class="section-number">4</div>
+  <h2>Requerimientos No Funcionales</h2>
+</div>
+
+<div class="grid-2">
+  <div class="card card-success">
+    <h4>Seguridad</h4>
+    <ul>
+      <li>JWT con expiración corta (15 min)</li>
+      <li>Cookies HttpOnly + SameSite=Strict</li>
+      <li>Contraseñas hasheadas con BCrypt</li>
+      <li>CORS restrictivo por origen</li>
+      <li>Validación de entrada en todos los endpoints</li>
+      <li>Dominio restringido para roles elevados</li>
+    </ul>
+  </div>
+  <div class="card card-success">
+    <h4>Escalabilidad</h4>
+    <ul>
+      <li>Arquitectura REST stateless</li>
+      <li>Paginación en listados grandes</li>
+      <li>TanStack Query para cacheo inteligente</li>
+      <li>Flyway para migraciones controladas</li>
+      <li>Configuración por variables de entorno</li>
+    </ul>
+  </div>
+  <div class="card card-success">
+    <h4>Usabilidad</h4>
+    <ul>
+      <li>Diseño responsive (mobile-first)</li>
+      <li>Estados de carga y error en todas las vistas</li>
+      <li>Feedback inmediato en formularios (Zod)</li>
+      <li>Navegación con breadcrumbs y tabs</li>
+      <li>Interfaz en español (Ecuador)</li>
+    </ul>
+  </div>
+  <div class="card card-success">
+    <h4>Mantenibilidad</h4>
+    <ul>
+      <li>Arquitectura por capas (DDD-lite)</li>
+      <li>DTOs desacoplados de entidades</li>
+      <li>Migraciones versionadas con Flyway</li>
+      <li>Documentación Swagger auto-generada</li>
+      <li>Testing con JUnit 5 + Testcontainers</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ─── 5. STACK TECNOLÓGICO ─── -->
+<div class="section-header">
+  <div class="section-number">5</div>
+  <h2>Stack Tecnológico</h2>
+</div>
+
+<h3>Backend</h3>
+<table>
+  <thead>
+    <tr><th>Componente</th><th>Tecnología</th><th>Versión</th><th>Propósito</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Framework</td><td>Spring Boot</td><td>4.0.6</td><td>Base del API REST</td></tr>
+    <tr><td>Lenguaje</td><td>Java</td><td>21 (LTS)</td><td>Lenguaje de programación principal</td></tr>
+    <tr><td>Base de datos</td><td>PostgreSQL</td><td>15+</td><td>Almacenamiento relacional persistente</td></tr>
+    <tr><td>ORM</td><td>Spring Data JPA / Hibernate</td><td>6.x</td><td>Mapeo objeto-relacional</td></tr>
+    <tr><td>Migraciones</td><td>Flyway</td><td>10.x</td><td>Versionado del esquema de BD</td></tr>
+    <tr><td>Seguridad</td><td>Spring Security</td><td>6.x</td><td>Autenticación y autorización</td></tr>
+    <tr><td>JWT</td><td>JJWT</td><td>0.12.6</td><td>Generación y validación de tokens</td></tr>
+    <tr><td>OAuth2</td><td>Spring OAuth2 Client</td><td>—</td><td>Login social con Google</td></tr>
+    <tr><td>Email</td><td>Spring Mail (JavaMail)</td><td>—</td><td>Envío de correos transaccionales</td></tr>
+    <tr><td>Validación</td><td>Jakarta Bean Validation</td><td>—</td><td>Validación de DTOs de entrada</td></tr>
+    <tr><td>Reducción de código</td><td>Lombok</td><td>—</td><td>Getters, setters, constructores</td></tr>
+    <tr><td>API Docs</td><td>SpringDoc OpenAPI</td><td>2.8.8</td><td>Swagger UI auto-generado</td></tr>
+    <tr><td>Testing</td><td>JUnit 5 + Testcontainers</td><td>—</td><td>Tests unitarios e integración</td></tr>
+    <tr><td>Build</td><td>Maven</td><td>3.9+</td><td>Gestión de dependencias y build</td></tr>
+  </tbody>
+</table>
+
+<h3>Frontend</h3>
+<table>
+  <thead>
+    <tr><th>Componente</th><th>Tecnología</th><th>Versión</th><th>Propósito</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Framework</td><td>Next.js (App Router)</td><td>16.2.6</td><td>SSR, routing, middleware de auth</td></tr>
+    <tr><td>Lenguaje</td><td>TypeScript</td><td>5</td><td>Tipado estático</td></tr>
+    <tr><td>Estilos</td><td>Tailwind CSS</td><td>4</td><td>Diseño con utility classes</td></tr>
+    <tr><td>Estado del servidor</td><td>TanStack Query (React Query)</td><td>5</td><td>Fetching, cacheo, mutaciones</td></tr>
+    <tr><td>HTTP Client</td><td>Axios</td><td>1.x</td><td>Llamadas al API REST</td></tr>
+    <tr><td>Formularios</td><td>React Hook Form + Zod</td><td>7.x / 4.x</td><td>Validación y estado de formularios</td></tr>
+    <tr><td>Iconos</td><td>Lucide React</td><td>—</td><td>Biblioteca de iconos SVG</td></tr>
+    <tr><td>Editor de texto</td><td>Tiptap</td><td>3.x</td><td>Editor rich text para lecciones</td></tr>
+    <tr><td>Drag & Drop</td><td>dnd-kit</td><td>6.x</td><td>Reordenamiento de módulos y lecciones</td></tr>
+    <tr><td>Gráficos</td><td>Recharts</td><td>3.x</td><td>Visualización de datos analíticos</td></tr>
+    <tr><td>Testing</td><td>Jest + React Testing Library</td><td>—</td><td>Tests de componentes</td></tr>
+  </tbody>
+</table>
+
+<!-- ─── 6. ARQUITECTURA ─── -->
+<div class="section-header page-break">
+  <div class="section-number">6</div>
+  <h2>Arquitectura del Sistema</h2>
+</div>
+
+<h3>Visión general</h3>
+<p>El sistema sigue una arquitectura de <strong>cliente-servidor desacoplada</strong>. El backend expone una API REST documentada con OpenAPI, y el frontend la consume a través de Axios. La autenticación se basa en cookies HttpOnly para máxima seguridad.</p>
+
+<pre>
+┌─────────────────────────────────────────────────────────────┐
+│                        CLIENTE                              │
+│  Next.js 16 + TypeScript + Tailwind CSS 4                   │
+│  ┌──────────┐  ┌─────────────┐  ┌──────────────────────┐   │
+│  │ Auth     │  │ TanStack    │  │ React Hook Form      │   │
+│  │ Middleware│  │ Query (v5)  │  │ + Zod validation     │   │
+│  └──────────┘  └─────────────┘  └──────────────────────┘   │
+└───────────────────────────┬─────────────────────────────────┘
+                            │ HTTPS / REST API
+                            │ Cookies HttpOnly (JWT)
+┌───────────────────────────▼─────────────────────────────────┐
+│                       SERVIDOR                              │
+│  Spring Boot 4 + Java 21                                    │
+│  ┌────────────────────────────────────────────────────────┐ │
+│  │ PRESENTATION LAYER (Controllers + DTOs)                │ │
+│  │ AuthController · ProgramController · AssessmentCtrl   │ │
+│  │ ModuleController · CommunityController · AdminCtrl    │ │
+│  │ AnalyticsController · UserController · OnboardingCtrl │ │
+│  └─────────────────────────┬──────────────────────────────┘ │
+│  ┌─────────────────────────▼──────────────────────────────┐ │
+│  │ INFRASTRUCTURE LAYER                                   │ │
+│  │ Spring Security (JWT Filter + OAuth2)                  │ │
+│  │ Spring Data JPA + Hibernate                            │ │
+│  │ Spring Mail (SMTP)                                     │ │
+│  └─────────────────────────┬──────────────────────────────┘ │
+└───────────────────────────┬─────────────────────────────────┘
+                            │ JDBC / JPA
+┌───────────────────────────▼─────────────────────────────────┐
+│  PostgreSQL 15+                                             │
+│  Flyway Migrations V1–V12                                   │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+
+<h3>Capas del Backend</h3>
+
+<div class="arch-layer" style="border-left: 4px solid #6B3FC8; background: #faf5ff;">
+  <h4>Presentation Layer — Controllers & DTOs</h4>
+  <p>10 controladores REST que reciben peticiones HTTP, validan con @Valid y delegan a la capa de infraestructura. DTOs separados para Request y Response. Manejo global de excepciones con @ControllerAdvice.</p>
+</div>
+
+<div class="arch-layer" style="border-left: 4px solid #7c3aed; background: #f5f3ff;">
+  <h4>Infrastructure Layer — Persistencia & Servicios</h4>
+  <p>21 entidades JPA mapeadas a tablas PostgreSQL. Repositorios Spring Data con queries JPQL y nativas. Servicio de email, configuración de seguridad, filtros JWT, adaptadores OAuth2.</p>
+</div>
+
+<div class="arch-layer" style="border-left: 4px solid #8B5CF6; background: #f0fdf4;">
+  <h4>Data Layer — PostgreSQL + Flyway</h4>
+  <p>Base de datos relacional con integridad referencial. 12 scripts de migración Flyway que crean y mantienen el esquema. JSONB para datos demográficos flexibles.</p>
+</div>
+
+<h3>Modelo de seguridad</h3>
+<table>
+  <thead>
+    <tr><th>Mecanismo</th><th>Descripción</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Access Token JWT</td><td>Vida útil: 15 minutos. Firmado con HMAC-SHA256. Cookie HttpOnly, SameSite=Strict.</td></tr>
+    <tr><td>Refresh Token</td><td>Vida útil: 30 min (normal) o 30 días (recordar dispositivo). Almacenado en BD.</td></tr>
+    <tr><td>Password hashing</td><td>BCrypt con salt automático. Nunca se almacena la contraseña en texto plano.</td></tr>
+    <tr><td>RBAC</td><td>4 roles. Verificación en cada controlador vía AuthenticatedUser inyectado por Spring Security.</td></tr>
+    <tr><td>Domain restriction</td><td>Solo emails del dominio configurado pueden recibir roles elevados (LEADER, ADMIN).</td></tr>
+    <tr><td>CORS</td><td>Lista blanca de orígenes configurada por variable de entorno.</td></tr>
+  </tbody>
+</table>
+
+<!-- ─── 7. MODELO DE DATOS ─── -->
+<div class="section-header page-break">
+  <div class="section-number">7</div>
+  <h2>Modelo de Datos</h2>
+</div>
+
+<h3>Entidades principales</h3>
+<table>
+  <thead>
+    <tr><th>Entidad</th><th>Tabla</th><th>Descripción</th><th>Campos clave</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>UserEntity</td><td>users</td><td>Usuario del sistema</td><td>id, email, passwordHash, authProvider, isActive, roles</td></tr>
+    <tr><td>UserProfileEntity</td><td>user_profiles</td><td>Datos personales y demográficos</td><td>userId (PK), firstName, lastName, phoneNumber, demographicData (JSONB)</td></tr>
+    <tr><td>RoleEntity</td><td>roles</td><td>Roles del sistema</td><td>id, name (STUDENT/LEADER/ADMIN/SUPER_ADMIN)</td></tr>
+    <tr><td>ProgramEntity</td><td>programs</td><td>Programa de formación</td><td>id, name, description, status, startDate, endDate, imageUrl</td></tr>
+    <tr><td>EnrollmentEntity</td><td>enrollments</td><td>Inscripción de estudiante</td><td>id, programId, userId, status, enrolledAt, finalGrade</td></tr>
+    <tr><td>InvitationEntity</td><td>invitations</td><td>Invitación por email</td><td>id, programId, email, token, status, expiresAt</td></tr>
+    <tr><td>ModuleEntity</td><td>modules</td><td>Módulo temático</td><td>id, programId, title, orderIndex</td></tr>
+    <tr><td>LessonEntity</td><td>lessons</td><td>Lección de contenido</td><td>id, moduleId, title, contentType, contentUrl, orderIndex</td></tr>
+    <tr><td>LessonCompletionEntity</td><td>lesson_completions</td><td>Progreso de lección</td><td>lessonId+userId (PK compuesta), completedAt</td></tr>
+    <tr><td>AssessmentEntity</td><td>assessments</td><td>Evaluación/encuesta</td><td>id, programId, type, isPublished, startDate, endDate, maxAttempts</td></tr>
+    <tr><td>QuestionEntity</td><td>questions</td><td>Pregunta de evaluación</td><td>id, assessmentId, questionText, questionType, weight, orderIndex</td></tr>
+    <tr><td>QuestionOptionEntity</td><td>question_options</td><td>Opción de respuesta</td><td>id, questionId, optionText, isCorrect</td></tr>
+    <tr><td>AssessmentAttemptEntity</td><td>assessment_attempts</td><td>Intento de evaluación</td><td>id, assessmentId, userId, attemptNumber, totalScore, status</td></tr>
+    <tr><td>StudentResponseEntity</td><td>student_responses</td><td>Respuesta del estudiante</td><td>id, attemptId, questionId, selectedOptionId, textResponse, pointsAwarded</td></tr>
+    <tr><td>ForumPostEntity</td><td>forum_posts</td><td>Post del foro</td><td>id, forumId, parentPostId, authorId, content, isDeleted</td></tr>
+    <tr><td>NewsEntity</td><td>news</td><td>Noticia del programa</td><td>id, programId, authorId, title, content, publishedAt, deletedAt</td></tr>
+    <tr><td>OnboardingQuestionEntity</td><td>onboarding_questions</td><td>Pregunta de onboarding</td><td>id, label, fieldKey, type, options, displayOrder, isRequired</td></tr>
+  </tbody>
+</table>
+
+<!-- ─── 8. FUNCIONALIDADES DEL SISTEMA ─── -->
+<div class="section-header page-break">
+  <div class="section-number">8</div>
+  <h2>Funcionalidades por Módulo</h2>
+</div>
+
+<h3>Módulo de Autenticación</h3>
+<ul>
+  <li>Login con email/contraseña con validación de credenciales</li>
+  <li>Login social con Google OAuth2 (OpenID Connect)</li>
+  <li>Refresh token automático para renovar sesión sin re-login</li>
+  <li>Flujo de recuperación de contraseña por email con token temporal</li>
+  <li>Cambio de contraseña obligatorio para usuarios creados por administradores</li>
+  <li>Registro de nuevos beneficiarios (auto-registro con rol STUDENT)</li>
+  <li>Sesión extendida configurable ("recordar dispositivo")</li>
+</ul>
+
+<h3>Módulo de Onboarding</h3>
+<ul>
+  <li>Formulario guiado en el primer acceso al sistema</li>
+  <li>Preguntas configurables por el administrador (TEXT, SELECT, NUMBER, DATE)</li>
+  <li>Captura de datos demográficos como nombre, apellido, teléfono y datos socioeconómicos</li>
+  <li>Almacenamiento flexible de respuestas en formato JSONB</li>
+  <li>Control de estado: no se puede acceder al sistema completo sin completar el onboarding</li>
+</ul>
+
+<h3>Módulo de Programas</h3>
+<ul>
+  <li>Creación y gestión completa de programas con imagen de portada</li>
+  <li>Estados del ciclo de vida: DRAFT → ACTIVE → ARCHIVED</li>
+  <li>Vistas diferenciadas por rol (admin ve todo, leader ve los suyos, student ve los de su inscripción)</li>
+  <li>Asignación múltiple de coordinadores por programa</li>
+  <li>Gestión de invitaciones: envío, reenvío, validación y canje</li>
+  <li>Dashboard de inscripciones con estado por estudiante</li>
+</ul>
+
+<h3>Módulo de Contenido</h3>
+<ul>
+  <li>Módulos organizados jerárquicamente dentro de cada programa</li>
+  <li>Reordenamiento de módulos y lecciones con drag & drop (dnd-kit)</li>
+  <li>4 tipos de lección: Video (YouTube embed), PDF, Texto enriquecido (Tiptap), Enlace externo</li>
+  <li>Tracking de progreso: cada estudiante marca lecciones como completadas</li>
+  <li>Barra de progreso por módulo calculada en tiempo real</li>
+</ul>
+
+<h3>Módulo de Evaluaciones</h3>
+<ul>
+  <li>Editor visual de evaluaciones con vista previa en tiempo real</li>
+  <li>3 tipos de evaluación: EXAM (calificado), SURVEY (encuesta sin nota), QUIZ</li>
+  <li>3 tipos de pregunta: opción única, opción múltiple, respuesta abierta</li>
+  <li>Ponderación de preguntas configurable (peso en puntos)</li>
+  <li>Validación: las evaluaciones calificadas requieren al menos una respuesta correcta marcada</li>
+  <li>Calificación automática de opción única y múltiple al momento del envío</li>
+  <li>Calificación manual de preguntas de texto desde panel de resultados</li>
+  <li>Configuración de fechas de apertura/cierre y máximo de intentos</li>
+  <li>Publicación controlada (draft/publicado)</li>
+  <li>Navegación pregunta por pregunta con indicador de progreso</li>
+  <li>Confirmación antes del envío final</li>
+  <li>Resultados: retroalimentación por pregunta con puntaje y estado correcto/incorrecto</li>
+  <li>Para encuestas: mensaje de confirmación "¡Completada!" sin mostrar notas</li>
+  <li>Para texto abierto: estado "Pendiente de revisión" en resultado del estudiante</li>
+  <li>Exportación de resultados a CSV</li>
+</ul>
+
+<h3>Módulo de Comunidad</h3>
+<ul>
+  <li>Sección de noticias por programa: publicación y eliminación suave</li>
+  <li>Foro de discusión con posts y respuestas anidadas (árbol jerárquico)</li>
+  <li>Eliminación suave de contenido (preserva integridad del hilo)</li>
+  <li>Identificación de autor por email</li>
+</ul>
+
+<h3>Módulo de Analítica</h3>
+<ul>
+  <li>Dashboard con 4 KPIs globales: estudiantes, programas activos, tasa de completitud, evaluaciones completadas</li>
+  <li>Gráfico de barras con top 10 programas por inscripciones</li>
+  <li>Historial de aprendizaje individual: programas, lecciones y evaluaciones</li>
+  <li>Lista de actividades pendientes con fechas límite</li>
+  <li>Perfil de beneficiario para administradores: datos personales, demográficos y rendimiento</li>
+</ul>
+
+<h3>Módulo de Administración</h3>
+<ul>
+  <li>Gestión de usuarios: crear administradores y líderes de programa</li>
+  <li>Asignación y revocación de roles con control de dominio de email</li>
+  <li>Reset de contraseña administrativo</li>
+  <li>Lista de beneficiarios con búsqueda y filtros</li>
+  <li>Perfil detallado de cada beneficiario</li>
+  <li>Configuración de preguntas de onboarding (CRUD completo)</li>
+</ul>
+
+<!-- ─── 9. API REST ─── -->
+<div class="section-header page-break">
+  <div class="section-number">9</div>
+  <h2>API REST — Inventario de Endpoints</h2>
+</div>
+
+<h3>Autenticación — <code>/api/v1/auth</code></h3>
+<table>
+  <thead><tr><th>Método</th><th>Ruta</th><th>Descripción</th><th>Acceso</th></tr></thead>
+  <tbody>
+    <tr><td><span class="badge badge-success">POST</span></td><td><code>/auth/login</code></td><td>Login email/contraseña</td><td>Público</td></tr>
+    <tr><td><span class="badge badge-success">POST</span></td><td><code>/auth/refresh</code></td><td>Renovar token</td><td>Público</td></tr>
+    <tr><td><span class="badge badge-success">POST</span></td><td><code>/auth/logout</code></td><td>Cerrar sesión</td><td>Autenticado</td></tr>
+    <tr><td><span class="badge badge-blue">GET</span></td><td><code>/auth/me</code></td><td>Usuario actual</td><td>Autenticado</td></tr>
+    <tr><td><span class="badge badge-success">POST</span></td><td><code>/auth/change-password</code></td><td>Cambiar contraseña</td><td>Autenticado</td></tr>
+    <tr><td><span class="badge badge-success">POST</span></td><td><code>/auth/forgot-password</code></td><td>Solicitar reset</td><td>Público</td></tr>
+    <tr><td><span class="badge badge-success">POST</span></td><td><code>/auth/reset-password</code></td><td>Completar reset</td><td>Público</td></tr>
+    <tr><td><span class="badge badge-success">POST</span></td><td><code>/auth/register</code></td><td>Registro de estudiante</td><td>Público</td></tr>
+  </tbody>
+</table>
+
+<h3>Programas — <code>/api/v1</code></h3>
+<table>
+  <thead><tr><th>Método</th><th>Ruta</th><th>Descripción</th><th>Acceso</th></tr></thead>
+  <tbody>
+    <tr><td><span class="badge badge-blue">GET</span></td><td><code>/programs</code></td><td>Listar programas</td><td>Autenticado</td></tr>
+    <tr><td><span class="badge badge-success">POST</span></td><td><code>/programs</code></td><td>Crear programa</td><td>Admin/Leader</td></tr>
+    <tr><td><span class="badge badge-blue">GET</span></td><td><code>/programs/{id}</code></td><td>Detalle programa</td><td>Autenticado</td></tr>
+    <tr><td><span class="badge badge-warning">PUT</span></td><td><code>/programs/{id}</code></td><td>Editar programa</td><td>Admin/Leader</td></tr>
+    <tr><td><span class="badge badge-gray">PATCH</span></td><td><code>/programs/{id}/status</code></td><td>Cambiar estado</td><td>Admin/Leader</td></tr>
+    <tr><td><span class="badge badge-blue">GET</span></td><td><code>/programs/{id}/enrollments</code></td><td>Ver inscripciones</td><td>Admin/Leader</td></tr>
+    <tr><td><span class="badge badge-blue">GET</span></td><td><code>/programs/{id}/invitations</code></td><td>Ver invitaciones</td><td>Admin/Leader</td></tr>
+    <tr><td><span class="badge badge-success">POST</span></td><td><code>/programs/{id}/invitations</code></td><td>Invitar estudiantes</td><td>Admin/Leader</td></tr>
+    <tr><td><span class="badge badge-blue">GET</span></td><td><code>/programs/{id}/leaders</code></td><td>Ver líderes</td><td>Autenticado</td></tr>
+    <tr><td><span class="badge badge-success">POST</span></td><td><code>/programs/{id}/leaders</code></td><td>Agregar líder</td><td>Admin</td></tr>
+    <tr><td><span class="badge badge-primary" style="background:#fee2e2;color:#dc2626">DELETE</span></td><td><code>/programs/{id}/leaders/{userId}</code></td><td>Remover líder</td><td>Admin</td></tr>
+    <tr><td><span class="badge badge-success">POST</span></td><td><code>/invitations/redeem</code></td><td>Canjear invitación</td><td>Público</td></tr>
+    <tr><td><span class="badge badge-blue">GET</span></td><td><code>/invitations/validate/{token}</code></td><td>Validar token</td><td>Público</td></tr>
+  </tbody>
+</table>
+
+<h3>Evaluaciones — <code>/api/v1</code></h3>
+<table>
+  <thead><tr><th>Método</th><th>Ruta</th><th>Descripción</th><th>Acceso</th></tr></thead>
+  <tbody>
+    <tr><td><span class="badge badge-blue">GET</span></td><td><code>/programs/{id}/assessments</code></td><td>Listar evaluaciones</td><td>Autenticado</td></tr>
+    <tr><td><span class="badge badge-success">POST</span></td><td><code>/programs/{id}/assessments</code></td><td>Crear evaluación</td><td>Admin/Leader</td></tr>
+    <tr><td><span class="badge badge-blue">GET</span></td><td><code>/assessments/{id}</code></td><td>Detalle evaluación</td><td>Autenticado</td></tr>
+    <tr><td><span class="badge badge-warning">PUT</span></td><td><code>/assessments/{id}</code></td><td>Editar evaluación</td><td>Admin/Leader</td></tr>
+    <tr><td><span class="badge badge-primary" style="background:#fee2e2;color:#dc2626">DELETE</span></td><td><code>/assessments/{id}</code></td><td>Eliminar evaluación</td><td>Admin/Leader</td></tr>
+    <tr><td><span class="badge badge-success">POST</span></td><td><code>/assessments/{id}/submit</code></td><td>Enviar respuestas</td><td>Estudiante</td></tr>
+    <tr><td><span class="badge badge-blue">GET</span></td><td><code>/assessments/{id}/my-attempts</code></td><td>Mis intentos</td><td>Autenticado</td></tr>
+    <tr><td><span class="badge badge-blue">GET</span></td><td><code>/assessments/{id}/attempts/all</code></td><td>Todos los intentos</td><td>Admin/Leader</td></tr>
+    <tr><td><span class="badge badge-blue">GET</span></td><td><code>/assessments/{id}/results</code></td><td>Resultados grupales</td><td>Admin/Leader</td></tr>
+    <tr><td><span class="badge badge-warning">PUT</span></td><td><code>/responses/{id}/grade</code></td><td>Calificar respuesta</td><td>Admin/Leader</td></tr>
+  </tbody>
+</table>
+
+<h3>Módulos y Lecciones — <code>/api/v1</code></h3>
+<table>
+  <thead><tr><th>Método</th><th>Ruta</th><th>Descripción</th><th>Acceso</th></tr></thead>
+  <tbody>
+    <tr><td><span class="badge badge-blue">GET</span></td><td><code>/programs/{id}/modules</code></td><td>Listar módulos con progreso</td><td>Autenticado</td></tr>
+    <tr><td><span class="badge badge-success">POST</span></td><td><code>/programs/{id}/modules</code></td><td>Crear módulo</td><td>Admin/Leader</td></tr>
+    <tr><td><span class="badge badge-warning">PUT</span></td><td><code>/modules/{id}</code></td><td>Editar módulo</td><td>Admin/Leader</td></tr>
+    <tr><td><span class="badge badge-warning">PUT</span></td><td><code>/modules/{id}/reorder</code></td><td>Reordenar módulo</td><td>Admin/Leader</td></tr>
+    <tr><td><span class="badge badge-primary" style="background:#fee2e2;color:#dc2626">DELETE</span></td><td><code>/modules/{id}</code></td><td>Eliminar módulo</td><td>Admin/Leader</td></tr>
+    <tr><td><span class="badge badge-success">POST</span></td><td><code>/modules/{id}/lessons</code></td><td>Crear lección</td><td>Admin/Leader</td></tr>
+    <tr><td><span class="badge badge-warning">PUT</span></td><td><code>/lessons/{id}</code></td><td>Editar lección</td><td>Admin/Leader</td></tr>
+    <tr><td><span class="badge badge-primary" style="background:#fee2e2;color:#dc2626">DELETE</span></td><td><code>/lessons/{id}</code></td><td>Eliminar lección</td><td>Admin/Leader</td></tr>
+    <tr><td><span class="badge badge-success">POST</span></td><td><code>/lessons/{id}/complete</code></td><td>Marcar completada</td><td>Estudiante</td></tr>
+  </tbody>
+</table>
+
+<h3>Analítica y Perfil — <code>/api/v1</code></h3>
+<table>
+  <thead><tr><th>Método</th><th>Ruta</th><th>Descripción</th><th>Acceso</th></tr></thead>
+  <tbody>
+    <tr><td><span class="badge badge-blue">GET</span></td><td><code>/analytics/global</code></td><td>KPIs globales</td><td>Admin/Leader</td></tr>
+    <tr><td><span class="badge badge-blue">GET</span></td><td><code>/analytics/me/history</code></td><td>Mi historial</td><td>Autenticado</td></tr>
+    <tr><td><span class="badge badge-blue">GET</span></td><td><code>/analytics/me/pending</code></td><td>Actividades pendientes</td><td>Autenticado</td></tr>
+    <tr><td><span class="badge badge-blue">GET</span></td><td><code>/users/profile</code></td><td>Mi perfil</td><td>Autenticado</td></tr>
+    <tr><td><span class="badge badge-warning">PUT</span></td><td><code>/users/profile</code></td><td>Actualizar perfil</td><td>Autenticado</td></tr>
+    <tr><td><span class="badge badge-success">POST</span></td><td><code>/users/onboarding</code></td><td>Completar onboarding</td><td>Autenticado</td></tr>
+  </tbody>
+</table>
+
+<!-- ─── 10. MÉTRICAS DEL SISTEMA ─── -->
+<div class="section-header page-break">
+  <div class="section-number">10</div>
+  <h2>Métricas del Sistema</h2>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h4>Backend — Código</h4>
+    <table style="margin:0;">
+      <tr><td>Controladores REST</td><td><strong>10</strong></td></tr>
+      <tr><td>Endpoints totales</td><td><strong>47+</strong></td></tr>
+      <tr><td>Entidades JPA</td><td><strong>21</strong></td></tr>
+      <tr><td>DTOs (Request + Response)</td><td><strong>70+</strong></td></tr>
+      <tr><td>Repositorios JPA</td><td><strong>11</strong></td></tr>
+      <tr><td>Migraciones Flyway</td><td><strong>12</strong></td></tr>
+      <tr><td>Tablas en BD</td><td><strong>17+</strong></td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Frontend — Páginas y Componentes</h4>
+    <table style="margin:0;">
+      <tr><td>Páginas (routes)</td><td><strong>26</strong></td></tr>
+      <tr><td>Rutas públicas</td><td><strong>6</strong></td></tr>
+      <tr><td>Rutas protegidas</td><td><strong>20</strong></td></tr>
+      <tr><td>Roles de acceso</td><td><strong>4</strong></td></tr>
+      <tr><td>Tipos TypeScript</td><td><strong>40+</strong></td></tr>
+      <tr><td>Dependencias npm</td><td><strong>20+</strong></td></tr>
+    </table>
+  </div>
+</div>
+
+<h3>Cobertura de funcionalidades</h3>
+<table>
+  <thead><tr><th>Módulo</th><th>CRUD</th><th>Roles</th><th>Validación</th><th>Email</th><th>Estado</th></tr></thead>
+  <tbody>
+    <tr><td>Autenticación</td><td>—</td><td>Todos</td><td>Sí</td><td>Sí (reset)</td><td><span class="badge badge-success">Completo</span></td></tr>
+    <tr><td>Programas</td><td>Sí</td><td>ADMIN/LEADER</td><td>Sí</td><td>Sí (invitación)</td><td><span class="badge badge-success">Completo</span></td></tr>
+    <tr><td>Módulos & Lecciones</td><td>Sí</td><td>ADMIN/LEADER</td><td>Sí</td><td>No</td><td><span class="badge badge-success">Completo</span></td></tr>
+    <tr><td>Evaluaciones</td><td>Sí</td><td>Todos</td><td>Sí</td><td>No</td><td><span class="badge badge-success">Completo</span></td></tr>
+    <tr><td>Calificación manual</td><td>Sí</td><td>ADMIN/LEADER</td><td>Sí</td><td>No</td><td><span class="badge badge-success">Completo</span></td></tr>
+    <tr><td>Onboarding</td><td>Sí</td><td>Todos/Admin</td><td>Sí</td><td>No</td><td><span class="badge badge-success">Completo</span></td></tr>
+    <tr><td>Comunidad</td><td>Sí (soft)</td><td>Todos</td><td>Sí</td><td>No</td><td><span class="badge badge-success">Completo</span></td></tr>
+    <tr><td>Analítica</td><td>Solo lectura</td><td>Todos</td><td>—</td><td>No</td><td><span class="badge badge-success">Completo</span></td></tr>
+    <tr><td>Administración</td><td>Sí</td><td>ADMIN</td><td>Sí</td><td>No</td><td><span class="badge badge-success">Completo</span></td></tr>
+  </tbody>
+</table>
+
+<!-- ─── 11. INSTRUCCIONES DE DESPLIEGUE ─── -->
+<div class="section-header page-break">
+  <div class="section-number">11</div>
+  <h2>Instrucciones de Despliegue</h2>
+</div>
+
+<h3>Despliegue local (desarrollo)</h3>
+
+<h4>1. Backend</h4>
+<pre>
+# Requisitos: Java 21, Maven 3.9+, PostgreSQL 15+
+
+# Crear base de datos
+psql -U postgres -c "CREATE DATABASE asa_elearning;"
+
+# Clonar e iniciar
+git clone &lt;url-repo-backend&gt;
+cd asa-e-learning
+
+# Configurar variables (crear application-local.properties con tus credenciales)
+
+# Ejecutar (Flyway aplica migraciones automáticamente)
+./mvnw spring-boot:run
+
+# API disponible en: http://localhost:8080
+# Swagger UI:        http://localhost:8080/swagger-ui.html
+</pre>
+
+<h4>2. Frontend</h4>
+<pre>
+# Requisitos: Node.js 20+, npm 10+
+
+git clone &lt;url-repo-frontend&gt;
+cd asa-elearning
+
+# Instalar dependencias
+npm install
+
+# Configurar variables
+cp .env.example .env.local
+# Editar .env.local con tus valores
+
+# Iniciar servidor de desarrollo
+npm run dev
+
+# Aplicación disponible en: http://localhost:3000
+</pre>
+
+<h3>Variables de entorno requeridas</h3>
+
+<h4>Backend</h4>
+<table>
+  <thead><tr><th>Variable</th><th>Descripción</th><th>Requerida</th></tr></thead>
+  <tbody>
+    <tr><td><code>DB_URL</code></td><td>URL JDBC de PostgreSQL</td><td>Sí</td></tr>
+    <tr><td><code>DB_USERNAME</code></td><td>Usuario de BD</td><td>Sí</td></tr>
+    <tr><td><code>DB_PASSWORD</code></td><td>Contraseña de BD</td><td>Sí</td></tr>
+    <tr><td><code>JWT_SECRET</code></td><td>Clave secreta JWT (mín. 32 chars)</td><td>Sí</td></tr>
+    <tr><td><code>GOOGLE_CLIENT_ID</code></td><td>Client ID de Google Cloud</td><td>Sí*</td></tr>
+    <tr><td><code>GOOGLE_CLIENT_SECRET</code></td><td>Client Secret de Google Cloud</td><td>Sí*</td></tr>
+    <tr><td><code>MAIL_HOST</code></td><td>Servidor SMTP</td><td>Sí</td></tr>
+    <tr><td><code>MAIL_USERNAME</code></td><td>Cuenta de email</td><td>Sí</td></tr>
+    <tr><td><code>MAIL_PASSWORD</code></td><td>Contraseña de email / app password</td><td>Sí</td></tr>
+    <tr><td><code>FRONTEND_URL</code></td><td>URL del frontend (para links en emails)</td><td>Sí</td></tr>
+    <tr><td><code>CORS_ALLOWED_ORIGINS</code></td><td>Orígenes CORS permitidos</td><td>Sí</td></tr>
+    <tr><td><code>ASA_AUTH_ALLOWED_ADMIN_DOMAIN</code></td><td>Dominio de email para roles elevados</td><td>No</td></tr>
+  </tbody>
+</table>
+<p><em>*Requerida para funcionar con login de Google.</em></p>
+
+<h4>Frontend</h4>
+<table>
+  <thead><tr><th>Variable</th><th>Descripción</th><th>Requerida</th></tr></thead>
+  <tbody>
+    <tr><td><code>BACKEND_URL</code></td><td>URL del backend (servidor Next.js)</td><td>Sí</td></tr>
+    <tr><td><code>NEXT_PUBLIC_API_URL</code></td><td>URL del backend (navegador)</td><td>Sí</td></tr>
+    <tr><td><code>NEXT_PUBLIC_GOOGLE_CLIENT_ID</code></td><td>Client ID de Google (botón login)</td><td>Opcional</td></tr>
+  </tbody>
+</table>
+
+<!-- ─── 12. MEJORAS FUTURAS ─── -->
+<div class="section-header">
+  <div class="section-number">12</div>
+  <h2>Mejoras Futuras Recomendadas</h2>
+</div>
+
+<div class="grid-2">
+  <div class="card card-warning">
+    <h4>Corto plazo</h4>
+    <ul>
+      <li>Notificaciones push en tiempo real (WebSocket/SSE)</li>
+      <li>Sanitización HTML en lecciones de texto (DOMPurify)</li>
+      <li>Tests de integración end-to-end (Playwright/Cypress)</li>
+      <li>Exportación de reportes en PDF</li>
+      <li>Sistema de certificados digitales al completar programa</li>
+    </ul>
+  </div>
+  <div class="card card-warning">
+    <h4>Mediano plazo</h4>
+    <ul>
+      <li>Aplicación móvil (React Native)</li>
+      <li>Modo offline para áreas con conectividad limitada</li>
+      <li>Videollamadas integradas (Jitsi/Zoom API)</li>
+      <li>Motor de recomendaciones de contenido</li>
+      <li>Integración con LTI (estándar de interoperabilidad LMS)</li>
+    </ul>
+  </div>
+</div>
+
+<hr>
+
+<div class="doc-footer">
+  <strong>ASA E-Learning — Documentación del Sistema</strong><br>
+  Proyecto de Vinculación con la Comunidad — Universidad Israel<br>
+  Beneficiaria: ONG Solidaridad y Acción (ASA) · Agosto 2026<br>
+  <em>Este documento fue generado como parte del proyecto de vinculación comunitaria.</em>
+</div>
+
+</div><!-- end .content -->
+
+</body>
+</html>

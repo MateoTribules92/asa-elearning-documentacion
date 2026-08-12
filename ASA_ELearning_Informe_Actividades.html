@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASA E-Learning — Informe de Actividades de Vinculación</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+      --primary: #6B3FC8;
+      --primary-light: #EDE9F8;
+      --secondary: #8B5CF6;
+      --text: #1a1a2e;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --bg: #f8f7ff;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      font-size: 10.5pt;
+      line-height: 1.6;
+    }
+
+    /* ── PORTADA ── */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #4a2590 0%, #6B3FC8 45%, #8B5CF6 80%, #A855F7 100%);
+      color: white;
+      text-align: center;
+      padding: 60px 40px;
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .cover-logo {
+      width: 90px; height: 90px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 22px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 38px; font-weight: 800;
+      color: white;
+      margin: 0 auto 32px;
+      border: 2px solid rgba(255,255,255,0.35);
+      letter-spacing: -1px;
+      position: relative; z-index: 1;
+    }
+    .cover h1 { font-size: 34pt; font-weight: 800; letter-spacing: -1px; margin-bottom: 6px; position: relative; z-index: 1; }
+    .cover h2 { font-size: 15pt; font-weight: 400; opacity: 0.88; margin-bottom: 8px; position: relative; z-index: 1; }
+    .cover h3 { font-size: 12pt; font-weight: 500; opacity: 0.75; margin-bottom: 36px; position: relative; z-index: 1; }
+    .cover-divider { width: 70px; height: 3px; background: rgba(255,255,255,0.45); margin: 24px auto; border-radius: 2px; position: relative; z-index: 1; }
+    .cover-meta { opacity: 0.82; font-size: 10pt; line-height: 2.2; position: relative; z-index: 1; }
+    .cover-meta strong { opacity: 1; font-weight: 600; }
+    .cover-badge {
+      display: inline-block;
+      margin-top: 36px;
+      padding: 9px 24px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 30px;
+      font-size: 9pt;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      position: relative; z-index: 1;
+    }
+
+    /* ── TOC ── */
+    .toc-page {
+      min-height: 100vh;
+      padding: 60px 80px;
+      page-break-after: always;
+    }
+    .toc-title {
+      font-size: 20pt; font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 32px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--primary-light);
+    }
+    .toc-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .toc-num {
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 32px;
+      font-size: 10pt;
+    }
+    .toc-text { font-size: 10.5pt; flex: 1; }
+    .toc-dots { flex: 1; border-bottom: 1px dotted #cbd5e1; margin: 0 8px 4px; }
+    .toc-sub {
+      padding-left: 32px;
+      font-size: 9.5pt;
+      color: var(--muted);
+    }
+
+    /* ── LAYOUT ── */
+    .content { max-width: 800px; margin: 0 auto; padding: 48px 56px; }
+
+    /* ── TYPOGRAPHY ── */
+    h1 { font-size: 22pt; font-weight: 800; color: var(--primary); margin: 32px 0 16px; letter-spacing: -0.5px; }
+    h2 { font-size: 15pt; font-weight: 700; color: var(--text); margin: 28px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--primary-light); }
+    h3 { font-size: 11.5pt; font-weight: 600; color: var(--primary); margin: 20px 0 8px; }
+    h4 { font-size: 10.5pt; font-weight: 600; color: var(--text); margin: 16px 0 6px; }
+    p { margin-bottom: 12px; text-align: justify; }
+    strong { font-weight: 600; }
+    em { font-style: italic; color: var(--muted); }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 40px 0 22px;
+      page-break-inside: avoid;
+    }
+    .section-number {
+      width: 40px; height: 40px; min-width: 40px;
+      background: var(--primary);
+      color: white;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14pt; font-weight: 700;
+    }
+    .section-header h2 { margin: 0; border-bottom: none; padding-bottom: 0; font-size: 16pt; }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 26px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+    }
+    .card-primary { border-left: 4px solid var(--primary); background: var(--primary-light); }
+    .card-success { border-left: 4px solid var(--success); background: #f0fdf4; }
+    .card-warning { border-left: 4px solid var(--warning); background: #fffbeb; }
+    .card-blue   { border-left: 4px solid #2563eb; background: #eff6ff; }
+    .card-gray   { border-left: 4px solid #94a3b8; background: #f8fafc; }
+
+    /* ── TABLES ── */
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 9.5pt; }
+    thead tr { background: var(--primary); color: white; }
+    thead th { padding: 10px 14px; text-align: left; font-weight: 600; font-size: 9pt; }
+    tbody tr:nth-child(even) { background: #fafafa; }
+    tbody tr:hover { background: var(--primary-light); }
+    td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    td:first-child { font-weight: 500; }
+
+    /* ── TIMELINE ── */
+    .timeline { margin: 16px 0 24px; }
+    .timeline-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+      break-inside: avoid;
+    }
+    .timeline-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 40px;
+    }
+    .timeline-dot {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--primary-light);
+      margin-top: 3px;
+    }
+    .timeline-line {
+      width: 2px;
+      flex: 1;
+      background: var(--primary-light);
+      margin-top: 4px;
+    }
+    .timeline-content { flex: 1; }
+    .timeline-date { font-size: 8.5pt; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .timeline-title { font-size: 10.5pt; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .timeline-desc { font-size: 9.5pt; color: var(--muted); }
+
+    /* ── PHASE BANNER ── */
+    .phase-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      border-radius: 14px;
+      padding: 20px 28px;
+      margin-bottom: 20px;
+      break-inside: avoid;
+    }
+    .phase-banner .phase-label { font-size: 8pt; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.75; margin-bottom: 4px; font-weight: 600; }
+    .phase-banner h3 { color: white; margin: 0 0 6px; font-size: 13pt; }
+    .phase-banner p { margin: 0; font-size: 9.5pt; opacity: 0.88; text-align: left; }
+
+    /* ── BADGES ── */
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 8pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-primary { background: var(--primary-light); color: var(--primary); }
+    .badge-success { background: #dcfce7; color: var(--success); }
+    .badge-warning { background: #fef3c7; color: var(--warning); }
+    .badge-gray { background: #f1f5f9; color: #475569; }
+    .badge-blue { background: #dbeafe; color: #1d4ed8; }
+    .badge-done { background: #dcfce7; color: #15803d; }
+    .badge-ip   { background: #dbeafe; color: #1e40af; }
+
+    /* ── CHECKLIST ── */
+    .checklist { list-style: none; margin: 8px 0 16px; padding: 0; }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 9.5pt;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .check-icon {
+      width: 20px; height: 20px; min-width: 20px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700;
+      margin-top: 1px;
+    }
+    .check-done { background: var(--success); color: white; }
+    .check-partial { background: var(--warning); color: white; }
+
+    /* ── GRID ── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+
+    /* ── STAT CARD ── */
+    .stat-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      break-inside: avoid;
+    }
+    .stat-number { font-size: 26pt; font-weight: 800; color: var(--primary); }
+    .stat-label { font-size: 8.5pt; color: var(--muted); font-weight: 500; margin-top: 4px; }
+
+    /* ── CODE ── */
+    code {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 8.5pt;
+      color: #7c3aed;
+    }
+
+    /* ── PAGE BREAK ── */
+    .page-break { page-break-before: always; }
+    .avoid-break { break-inside: avoid; }
+
+    /* ── LIST ── */
+    ul, ol { margin: 8px 0 16px 20px; }
+    li { margin-bottom: 5px; }
+    ul li::marker { color: var(--primary); }
+
+    /* ── INFO BOX ── */
+    .info-box {
+      background: var(--primary-light);
+      border: 1px solid #c4b5fd;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+    }
+    .info-box .info-title { font-weight: 700; color: var(--primary); margin-bottom: 6px; font-size: 10pt; }
+
+    /* ── DIVIDER ── */
+    hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+    /* ── FOOTER ── */
+    .doc-footer {
+      text-align: center;
+      padding: 32px;
+      color: var(--muted);
+      font-size: 8.5pt;
+      border-top: 2px solid var(--primary-light);
+      margin-top: 48px;
+    }
+
+    /* ── PRINT STYLES ── */
+    @media print {
+      .cover { min-height: 100vh; page-break-after: always; }
+      .toc-page { page-break-after: always; }
+      .no-print { display: none; }
+      body { font-size: 9.5pt; }
+      a { color: inherit; text-decoration: none; }
+      .content { padding: 36px 44px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PORTADA
+══════════════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-logo">ASA</div>
+  <h1>ASA E-Learning</h1>
+  <h2>Informe de Actividades del Proyecto</h2>
+  <h3>Sistema de Gestión de Aprendizaje para ONG Solidaridad y Acción</h3>
+  <div class="cover-divider"></div>
+  <div class="cover-meta">
+    <strong>Organización beneficiaria:</strong> ONG Solidaridad y Acción (ASA)<br>
+    <strong>Universidad:</strong> Universidad Israel<br>
+    <strong>Facultad / Carrera:</strong> Ingeniería en Sistemas / Software<br>
+    <strong>Proyecto:</strong> Vinculación con la Comunidad<br>
+    <strong>Tipo de documento:</strong> Informe de Actividades del Proyecto<br>
+    <strong>Fecha:</strong> Agosto 2026
+  </div>
+  <div class="cover-badge">Informe Final — Vinculación Comunitaria</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     ÍNDICE
+══════════════════════════════════════════════════════════════ -->
+<div class="toc-page">
+  <div class="toc-title">Tabla de Contenidos</div>
+
+  <div class="toc-item">
+    <span class="toc-num">1</span>
+    <span class="toc-text">Introducción y Contexto del Proyecto</span>
+  </div>
+  <div class="toc-item">
+    <span class="toc-num">2</span>
+    <span class="toc-text">Levantamiento de Requerimientos</span>
+  </div>
+  <div class="toc-item toc-sub">
+    <span class="toc-text">2.1 Reuniones con la organización · 2.2 Requerimientos funcionales · 2.3 Requerimientos no funcionales</span>
+  </div>
+  <div class="toc-item">
+    <span class="toc-num">3</span>
+    <span class="toc-text">Análisis</span>
+  </div>
+  <div class="toc-item toc-sub">
+    <span class="toc-text">3.1 Análisis de la situación actual · 3.2 Casos de uso · 3.3 Arquitectura propuesta</span>
+  </div>
+  <div class="toc-item">
+    <span class="toc-num">4</span>
+    <span class="toc-text">Diseño</span>
+  </div>
+  <div class="toc-item toc-sub">
+    <span class="toc-text">4.1 Diseño de base de datos · 4.2 Diseño de arquitectura · 4.3 Diseño de interfaz</span>
+  </div>
+  <div class="toc-item">
+    <span class="toc-num">5</span>
+    <span class="toc-text">Desarrollo</span>
+  </div>
+  <div class="toc-item toc-sub">
+    <span class="toc-text">5.1 Backend · 5.2 Frontend · 5.3 Módulos desarrollados · 5.4 Metodología</span>
+  </div>
+  <div class="toc-item">
+    <span class="toc-num">6</span>
+    <span class="toc-text">Ejecución</span>
+  </div>
+  <div class="toc-item toc-sub">
+    <span class="toc-text">6.1 Entorno de ejecución · 6.2 Configuración de servicios · 6.3 Variables de entorno</span>
+  </div>
+  <div class="toc-item">
+    <span class="toc-num">7</span>
+    <span class="toc-text">Implementación</span>
+  </div>
+  <div class="toc-item toc-sub">
+    <span class="toc-text">7.1 Despliegue del backend · 7.2 Despliegue del frontend · 7.3 Base de datos</span>
+  </div>
+  <div class="toc-item">
+    <span class="toc-num">8</span>
+    <span class="toc-text">Pruebas</span>
+  </div>
+  <div class="toc-item toc-sub">
+    <span class="toc-text">8.1 Pruebas unitarias · 8.2 Pruebas de integración · 8.3 Pruebas de aceptación</span>
+  </div>
+  <div class="toc-item">
+    <span class="toc-num">9</span>
+    <span class="toc-text">Capacitaciones</span>
+  </div>
+  <div class="toc-item toc-sub">
+    <span class="toc-text">9.1 Sesiones de capacitación · 9.2 Material entregado · 9.3 Usuarios capacitados</span>
+  </div>
+  <div class="toc-item">
+    <span class="toc-num">10</span>
+    <span class="toc-text">Mantenimiento</span>
+  </div>
+  <div class="toc-item toc-sub">
+    <span class="toc-text">10.1 Correcciones post-lanzamiento · 10.2 Plan de mantenimiento · 10.3 Mejoras futuras</span>
+  </div>
+  <div class="toc-item">
+    <span class="toc-num">11</span>
+    <span class="toc-text">Demás Actividades Realizadas</span>
+  </div>
+  <div class="toc-item toc-sub">
+    <span class="toc-text">11.1 Gestión del proyecto · 11.2 Documentación · 11.3 Cronograma de actividades</span>
+  </div>
+  <div class="toc-item">
+    <span class="toc-num">12</span>
+    <span class="toc-text">Conclusiones y Recomendaciones</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     CONTENIDO
+══════════════════════════════════════════════════════════════ -->
+<div class="content">
+
+<!-- ─── 1. INTRODUCCIÓN ─── -->
+<div class="section-header">
+  <div class="section-number">1</div>
+  <h2>Introducción y Contexto del Proyecto</h2>
+</div>
+
+<div class="card card-primary">
+  <p>El presente informe documenta todas las actividades realizadas durante el desarrollo del proyecto <strong>ASA E-Learning</strong>, una plataforma de gestión de aprendizaje (LMS) desarrollada como proyecto de vinculación con la comunidad por parte de estudiantes de la <strong>Universidad Israel</strong> en beneficio de la ONG <strong>Solidaridad y Acción (ASA)</strong>.</p>
+</div>
+
+<h3>Acerca de la organización beneficiaria</h3>
+<p>La ONG <strong>Solidaridad y Acción (ASA)</strong> es una organización sin fines de lucro con sede en Ecuador, dedicada al desarrollo comunitario y la capacitación de personas en situación de vulnerabilidad. Sus programas abarcan áreas como emprendimiento, habilidades digitales, liderazgo comunitario y educación financiera.</p>
+
+<h3>Problemática identificada</h3>
+<p>Previo al desarrollo del sistema, ASA gestionaba sus programas formativos de manera manual: inscripciones en hojas de cálculo, entrega de materiales impresos, evaluaciones presenciales y seguimiento fragmentado del progreso de los beneficiarios. Esta situación generaba las siguientes limitaciones:</p>
+
+<div class="grid-2">
+  <div class="card card-warning avoid-break">
+    <h4>Problemas operativos</h4>
+    <ul>
+      <li>Pérdida de información entre ciclos de capacitación</li>
+      <li>Imposibilidad de escalar el alcance de los programas</li>
+      <li>Dificultad para medir el impacto real de las intervenciones</li>
+      <li>Altos costos de impresión y distribución de materiales</li>
+    </ul>
+  </div>
+  <div class="card card-warning avoid-break">
+    <h4>Problemas de acceso</h4>
+    <ul>
+      <li>Barreras de movilidad para beneficiarios en zonas alejadas</li>
+      <li>Ausencia de datos analíticos para toma de decisiones</li>
+      <li>Falta de mecanismo de retroalimentación para los estudiantes</li>
+      <li>Sin seguimiento automatizado del progreso individual</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Solución propuesta</h3>
+<p>Un sistema web completo que centraliza toda la operación formativa de ASA: gestión de programas y módulos de contenido, inscripción digital mediante invitaciones por correo electrónico, acceso a material multimedia, evaluaciones automáticas y manuales, analítica del progreso y comunicación interna entre participantes.</p>
+
+<div class="grid-3">
+  <div class="stat-card">
+    <div class="stat-number">47+</div>
+    <div class="stat-label">Endpoints API REST</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">26</div>
+    <div class="stat-label">Páginas web</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">21</div>
+    <div class="stat-label">Entidades de datos</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">8</div>
+    <div class="stat-label">Módulos funcionales</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">4</div>
+    <div class="stat-label">Roles de usuario</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">12</div>
+    <div class="stat-label">Migraciones de BD</div>
+  </div>
+</div>
+
+<!-- ─── 2. LEVANTAMIENTO DE REQUERIMIENTOS ─── -->
+<div class="section-header page-break">
+  <div class="section-number">2</div>
+  <h2>Levantamiento de Requerimientos</h2>
+</div>
+
+<div class="phase-banner">
+  <div class="phase-label">Fase 1 — Requerimientos</div>
+  <h3>Identificación de necesidades del cliente</h3>
+  <p>Proceso de elicitación de requerimientos mediante reuniones, entrevistas y talleres participativos con el equipo directivo y coordinadores de ASA.</p>
+</div>
+
+<h3>2.1 Proceso de levantamiento</h3>
+<p>El levantamiento de requerimientos se llevó a cabo a lo largo de las primeras semanas del proyecto mediante las siguientes técnicas:</p>
+
+<div class="timeline">
+  <div class="timeline-item">
+    <div class="timeline-left">
+      <div class="timeline-dot"></div>
+      <div class="timeline-line"></div>
+    </div>
+    <div class="timeline-content">
+      <div class="timeline-date">Semana 1</div>
+      <div class="timeline-title">Reunión inicial con la organización</div>
+      <div class="timeline-desc">Presentación del equipo de desarrollo ante el equipo directivo de ASA. Recorrido por los procesos actuales de capacitación. Identificación de actores (stakeholders) clave.</div>
+    </div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-left">
+      <div class="timeline-dot"></div>
+      <div class="timeline-line"></div>
+    </div>
+    <div class="timeline-content">
+      <div class="timeline-date">Semana 2</div>
+      <div class="timeline-title">Entrevistas con coordinadores de programa</div>
+      <div class="timeline-desc">Entrevistas individuales con los líderes de programa para entender el flujo de inscripción, entrega de materiales y evaluaciones. Identificación de puntos de dolor críticos.</div>
+    </div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-left">
+      <div class="timeline-dot"></div>
+      <div class="timeline-line"></div>
+    </div>
+    <div class="timeline-content">
+      <div class="timeline-date">Semana 3</div>
+      <div class="timeline-title">Taller de validación de requerimientos</div>
+      <div class="timeline-desc">Sesión participativa para priorizar funcionalidades y confirmar el alcance del sistema. Uso de técnica MoSCoW (Must have / Should have / Could have / Won't have).</div>
+    </div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-left">
+      <div class="timeline-dot"></div>
+    </div>
+    <div class="timeline-content">
+      <div class="timeline-date">Semana 4</div>
+      <div class="timeline-title">Firma del documento de requerimientos</div>
+      <div class="timeline-desc">Presentación y aprobación formal del documento de especificación de requerimientos. Inicio del análisis y diseño del sistema.</div>
+    </div>
+  </div>
+</div>
+
+<h3>2.2 Stakeholders identificados</h3>
+<table>
+  <thead>
+    <tr><th>Actor</th><th>Rol en el sistema</th><th>Necesidades principales</th><th>Prioridad</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Dirección ejecutiva de ASA</td><td>SUPER_ADMIN / ADMIN</td><td>Visibilidad global, reportes de impacto, gestión de usuarios</td><td><span class="badge badge-done">Alta</span></td></tr>
+    <tr><td>Coordinadores de programa</td><td>PROGRAM_LEADER</td><td>Gestionar su programa, crear contenido, evaluar a beneficiarios</td><td><span class="badge badge-done">Alta</span></td></tr>
+    <tr><td>Beneficiarios (estudiantes)</td><td>STUDENT</td><td>Acceder a formación, conocer su progreso, rendir evaluaciones</td><td><span class="badge badge-done">Alta</span></td></tr>
+    <tr><td>Personal administrativo</td><td>ADMIN</td><td>Gestionar inscripciones, invitar beneficiarios, ver reportes</td><td><span class="badge badge-ip">Media</span></td></tr>
+    <tr><td>Equipo técnico</td><td>Desarrolladores</td><td>Sistema mantenible, documentado y escalable</td><td><span class="badge badge-ip">Media</span></td></tr>
+  </tbody>
+</table>
+
+<h3>2.3 Requerimientos funcionales levantados</h3>
+
+<ul class="checklist">
+  <li><span class="check-icon check-done">✓</span><div><strong>RF-01: Autenticación segura</strong> — Login con email/contraseña y con cuenta de Google. Gestión de sesiones con JWT. Recuperación de contraseña por email.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>RF-02: Control de acceso por roles (RBAC)</strong> — 4 roles con permisos diferenciados: STUDENT, PROGRAM_LEADER, ADMIN, SUPER_ADMIN.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>RF-03: Gestión de programas de formación</strong> — Crear, editar, publicar y archivar programas. Ciclo de vida: DRAFT → ACTIVE → ARCHIVED.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>RF-04: Inscripción digital mediante invitaciones</strong> — Coordinadores invitan beneficiarios por email. Links de un solo uso con caducidad de 7 días.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>RF-05: Módulos y lecciones de contenido</strong> — Organización jerárquica con módulos y lecciones. 4 tipos: video, PDF, texto enriquecido, enlace externo.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>RF-06: Sistema de evaluaciones</strong> — Exámenes calificados, encuestas y quizzes. Preguntas de opción múltiple y respuesta abierta. Calificación automática y manual.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>RF-07: Seguimiento del progreso</strong> — Marcado de lecciones completadas. Porcentaje de avance por módulo. Historial de intentos en evaluaciones.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>RF-08: Onboarding de beneficiarios</strong> — Cuestionario de bienvenida configurable. Captura de datos demográficos y socioeconómicos.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>RF-09: Comunidad y comunicación</strong> — Noticias por programa. Foro de discusión con respuestas anidadas.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>RF-10: Analítica e informes</strong> — KPIs globales, historial de aprendizaje individual, actividades pendientes. Exportación a CSV.</div></li>
+</ul>
+
+<h3>2.4 Requerimientos no funcionales</h3>
+<div class="grid-2">
+  <div class="card avoid-break">
+    <h4>Seguridad</h4>
+    <ul>
+      <li>Tokens JWT con vida útil corta (15 min)</li>
+      <li>Cookies HttpOnly + SameSite=Strict</li>
+      <li>Contraseñas cifradas con BCrypt</li>
+      <li>CORS restrictivo por lista blanca de orígenes</li>
+      <li>Validación de entrada en todos los endpoints</li>
+    </ul>
+  </div>
+  <div class="card avoid-break">
+    <h4>Usabilidad y rendimiento</h4>
+    <ul>
+      <li>Interfaz responsiva (mobile-first)</li>
+      <li>Interfaz completamente en español (Ecuador)</li>
+      <li>Estados de carga y error en todas las vistas</li>
+      <li>Tiempo de respuesta del API menor a 2 segundos</li>
+      <li>Paginación en todos los listados extensos</li>
+    </ul>
+  </div>
+  <div class="card avoid-break">
+    <h4>Escalabilidad</h4>
+    <ul>
+      <li>Arquitectura REST sin estado (stateless)</li>
+      <li>Cacheo inteligente en el frontend (TanStack Query)</li>
+      <li>Migraciones de base de datos versionadas (Flyway)</li>
+      <li>Configuración por variables de entorno</li>
+    </ul>
+  </div>
+  <div class="card avoid-break">
+    <h4>Mantenibilidad</h4>
+    <ul>
+      <li>Arquitectura por capas (DDD-lite)</li>
+      <li>DTOs desacoplados de las entidades</li>
+      <li>Documentación Swagger auto-generada</li>
+      <li>Testing unitario e integración con JUnit 5</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ─── 3. ANÁLISIS ─── -->
+<div class="section-header page-break">
+  <div class="section-number">3</div>
+  <h2>Análisis</h2>
+</div>
+
+<div class="phase-banner">
+  <div class="phase-label">Fase 2 — Análisis</div>
+  <h3>Comprensión profunda del dominio y modelado del sistema</h3>
+  <p>Transformación de los requerimientos en modelos que guían el diseño: casos de uso, flujos de trabajo y selección del stack tecnológico.</p>
+</div>
+
+<h3>3.1 Análisis de la situación actual (AS-IS)</h3>
+<table>
+  <thead>
+    <tr><th>Proceso</th><th>Situación anterior (manual)</th><th>Problema</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Inscripción de beneficiarios</td><td>Formularios en papel o Excel</td><td>Pérdida de datos, proceso lento, sin trazabilidad</td></tr>
+    <tr><td>Distribución de materiales</td><td>Impresión y entrega física</td><td>Altos costos, inaccesible a distancia</td></tr>
+    <tr><td>Evaluaciones</td><td>Pruebas escritas presenciales</td><td>Limitada cobertura geográfica, calificación manual</td></tr>
+    <tr><td>Seguimiento del progreso</td><td>Registro manual por coordinador</td><td>Inconsistente, sin visibilidad en tiempo real</td></tr>
+    <tr><td>Comunicación interna</td><td>Grupos de WhatsApp y correos</td><td>Información dispersa, sin historial organizado</td></tr>
+    <tr><td>Reportes de impacto</td><td>Consolidación manual en Excel</td><td>Datos desactualizados, proceso tedioso y propenso a errores</td></tr>
+  </tbody>
+</table>
+
+<h3>3.2 Modelo de actores y casos de uso principales</h3>
+<table>
+  <thead>
+    <tr><th>Actor</th><th>Casos de uso principales</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>SUPER_ADMIN</strong></td>
+      <td>Crear administradores · Asignar/revocar roles · Gestionar dominio de email autorizado</td>
+    </tr>
+    <tr>
+      <td><strong>ADMIN</strong></td>
+      <td>Crear programas · Asignar líderes · Ver todos los beneficiarios · Configurar onboarding · Ver analítica global</td>
+    </tr>
+    <tr>
+      <td><strong>PROGRAM_LEADER</strong></td>
+      <td>Gestionar su programa · Crear módulos y lecciones · Invitar estudiantes · Crear evaluaciones · Calificar respuestas · Publicar noticias</td>
+    </tr>
+    <tr>
+      <td><strong>STUDENT</strong></td>
+      <td>Completar onboarding · Ver sus programas · Consumir lecciones · Rendir evaluaciones · Participar en foro · Ver su progreso</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>3.3 Selección del stack tecnológico</h3>
+<p>Tras el análisis de alternativas se optó por el siguiente stack, justificado por su robustez, curva de aprendizaje del equipo y compatibilidad con los requerimientos de seguridad:</p>
+
+<div class="grid-2">
+  <div class="card card-blue avoid-break">
+    <h4>Backend — Spring Boot + Java 21</h4>
+    <ul>
+      <li><strong>Motivo:</strong> Madurez del ecosistema, integración nativa con Spring Security y OAuth2</li>
+      <li><strong>ORM:</strong> Spring Data JPA + Hibernate para mapeo objeto-relacional</li>
+      <li><strong>BD:</strong> PostgreSQL por soporte a JSONB y robustez relacional</li>
+      <li><strong>Migraciones:</strong> Flyway para versionado controlado del esquema</li>
+    </ul>
+  </div>
+  <div class="card card-blue avoid-break">
+    <h4>Frontend — Next.js 15 + TypeScript</h4>
+    <ul>
+      <li><strong>Motivo:</strong> SSR nativo para mejor rendimiento inicial, middleware de autenticación</li>
+      <li><strong>Estilos:</strong> Tailwind CSS v4 con sistema de diseño personalizado</li>
+      <li><strong>Estado:</strong> TanStack Query para cacheo y sincronización de datos</li>
+      <li><strong>Formularios:</strong> React Hook Form + Zod para validación tipada</li>
+    </ul>
+  </div>
+</div>
+
+<h3>3.4 Análisis de riesgos</h3>
+<table>
+  <thead>
+    <tr><th>Riesgo</th><th>Probabilidad</th><th>Impacto</th><th>Mitigación</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cambio en requerimientos durante desarrollo</td><td><span class="badge badge-warning">Media</span></td><td><span class="badge badge-warning">Alto</span></td><td>Sprints cortos con validación incremental con el cliente</td></tr>
+    <tr><td>Resistencia al cambio tecnológico en ASA</td><td><span class="badge badge-warning">Media</span></td><td><span class="badge badge-warning">Medio</span></td><td>Capacitaciones progresivas, interfaz intuitiva en español</td></tr>
+    <tr><td>Conectividad limitada de beneficiarios</td><td><span class="badge badge-done">Baja</span></td><td><span class="badge badge-warning">Alto</span></td><td>Diseño responsivo y optimizado para conexiones lentas</td></tr>
+    <tr><td>Integración con servicios externos (Google, SMTP)</td><td><span class="badge badge-done">Baja</span></td><td><span class="badge badge-ip">Medio</span></td><td>Fallback manual, pruebas de integración automatizadas</td></tr>
+  </tbody>
+</table>
+
+<!-- ─── 4. DISEÑO ─── -->
+<div class="section-header page-break">
+  <div class="section-number">4</div>
+  <h2>Diseño</h2>
+</div>
+
+<div class="phase-banner">
+  <div class="phase-label">Fase 3 — Diseño</div>
+  <h3>Arquitectura del sistema, modelo de datos y diseño de interfaz</h3>
+  <p>Definición de la estructura técnica del sistema antes de iniciar el desarrollo.</p>
+</div>
+
+<h3>4.1 Arquitectura del sistema</h3>
+<p>El sistema sigue una arquitectura <strong>cliente-servidor desacoplada</strong> de 3 capas. El backend expone una API REST documentada con OpenAPI, y el frontend la consume mediante Axios. La comunicación segura se realiza a través de cookies HttpOnly con tokens JWT.</p>
+
+<div class="card card-gray">
+  <pre style="font-family: 'JetBrains Mono', monospace; font-size: 8pt; line-height: 1.8; color: #334155; background: none; padding: 0; margin: 0;">
+  ┌─────────────────────────────────────────────────────────────┐
+  │                        CLIENTE                              │
+  │   Next.js 15 + TypeScript + Tailwind CSS v4                 │
+  │   TanStack Query · React Hook Form · Zod · dnd-kit          │
+  └──────────────────────┬──────────────────────────────────────┘
+                         │ HTTPS · Cookies HttpOnly (JWT)
+  ┌──────────────────────▼──────────────────────────────────────┐
+  │                       SERVIDOR                              │
+  │   Spring Boot 4 · Java 21 · Spring Security                 │
+  │   ┌─────────────────────────────────────────────────────┐   │
+  │   │  PRESENTATION  — 10 Controladores REST · DTOs       │   │
+  │   │  INFRASTRUCTURE — JPA · Flyway · Spring Mail        │   │
+  │   └─────────────────────────────────────────────────────┘   │
+  └──────────────────────┬──────────────────────────────────────┘
+                         │ JDBC / JPA
+  ┌──────────────────────▼──────────────────────────────────────┐
+  │   PostgreSQL 15+ · Flyway Migrations V1–V12                 │
+  └─────────────────────────────────────────────────────────────┘</pre>
+</div>
+
+<h3>4.2 Diseño del modelo de datos</h3>
+<p>Se diseñaron <strong>21 entidades JPA</strong> que forman el modelo relacional del sistema, agrupadas en los siguientes dominios:</p>
+
+<div class="grid-2">
+  <div class="card avoid-break">
+    <h4>Dominio de Usuarios</h4>
+    <ul>
+      <li><code>users</code> — Credenciales y estado de la cuenta</li>
+      <li><code>user_profiles</code> — Datos personales y demográficos (JSONB)</li>
+      <li><code>roles</code> y <code>user_roles</code> — Roles y asignaciones</li>
+      <li><code>refresh_tokens</code> — Tokens de renovación de sesión</li>
+      <li><code>password_reset_tokens</code> — Tokens de recuperación</li>
+    </ul>
+  </div>
+  <div class="card avoid-break">
+    <h4>Dominio de Programas</h4>
+    <ul>
+      <li><code>programs</code> — Programas de formación</li>
+      <li><code>enrollments</code> — Inscripciones de estudiantes</li>
+      <li><code>invitations</code> — Invitaciones por email</li>
+      <li><code>program_leaders</code> — Coordinadores asignados</li>
+    </ul>
+  </div>
+  <div class="card avoid-break">
+    <h4>Dominio de Contenido</h4>
+    <ul>
+      <li><code>modules</code> — Módulos temáticos con ordenamiento</li>
+      <li><code>lessons</code> — Lecciones con tipo de contenido</li>
+      <li><code>lesson_completions</code> — Seguimiento de progreso</li>
+    </ul>
+  </div>
+  <div class="card avoid-break">
+    <h4>Dominio de Evaluaciones</h4>
+    <ul>
+      <li><code>assessments</code> — Evaluaciones y encuestas</li>
+      <li><code>questions</code> — Preguntas con peso configurable</li>
+      <li><code>question_options</code> — Opciones de respuesta</li>
+      <li><code>assessment_attempts</code> — Intentos del estudiante</li>
+      <li><code>student_responses</code> — Respuestas individuales</li>
+    </ul>
+  </div>
+</div>
+
+<h3>4.3 Diseño de seguridad</h3>
+<table>
+  <thead>
+    <tr><th>Mecanismo</th><th>Diseño implementado</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Access Token JWT</td><td>Vida útil 15 minutos. Firmado HMAC-SHA256. Cookie HttpOnly, SameSite=Strict. No expuesto a JavaScript.</td></tr>
+    <tr><td>Refresh Token</td><td>30 min (estándar) o 30 días (recordar dispositivo). Almacenado en BD, rotación por cada uso.</td></tr>
+    <tr><td>Hash de contraseñas</td><td>BCrypt con salt automático. Nunca se persiste la contraseña en texto plano.</td></tr>
+    <tr><td>Google OAuth2</td><td>OpenID Connect con validación de ID token en el backend. Usuarios sociales con rol STUDENT automático.</td></tr>
+    <tr><td>RBAC</td><td>4 roles jerárquicos. Verificación en cada endpoint via <code>@PreAuthorize</code>.</td></tr>
+    <tr><td>Dominio restringido</td><td>Solo emails de dominio configurado pueden recibir roles ADMIN o LEADER.</td></tr>
+  </tbody>
+</table>
+
+<h3>4.4 Diseño de interfaz de usuario</h3>
+<p>Se definió un sistema de diseño coherente basado en la identidad visual de ASA:</p>
+<div class="grid-2">
+  <div class="card avoid-break">
+    <h4>Sistema de colores y tokens</h4>
+    <ul>
+      <li><strong>Primario:</strong> <code>#7147D3</code> (asa-primary)</li>
+      <li><strong>Realce:</strong> <code>#F1ECFB</code> (asa-highlight)</li>
+      <li><strong>Fondo:</strong> <code>#FCFAFF</code> (asa-bg)</li>
+      <li><strong>Borde:</strong> <code>#EAEAEA</code> (asa-border)</li>
+    </ul>
+  </div>
+  <div class="card avoid-break">
+    <h4>Componentes reutilizables</h4>
+    <ul>
+      <li><code>Drawer.tsx</code> — Panel lateral deslizable</li>
+      <li><code>ConfirmDialog.tsx</code> — Confirmación de acciones destructivas</li>
+      <li><code>.panel</code> / <code>.glass-panel</code> — Contenedores visuales</li>
+      <li><code>.btn-primary</code> / <code>.btn-outline</code> — Botones estándar</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ─── 5. DESARROLLO ─── -->
+<div class="section-header page-break">
+  <div class="section-number">5</div>
+  <h2>Desarrollo</h2>
+</div>
+
+<div class="phase-banner">
+  <div class="phase-label">Fase 4 — Desarrollo</div>
+  <h3>Construcción iterativa del sistema</h3>
+  <p>Desarrollo del backend y frontend por módulos, con revisiones periódicas con el cliente al final de cada sprint.</p>
+</div>
+
+<h3>5.1 Metodología de desarrollo</h3>
+<p>Se adoptó una metodología ágil adaptada al contexto de vinculación universitaria, con sprints de 2 semanas y revisiones frecuentes con ASA:</p>
+
+<table>
+  <thead>
+    <tr><th>Sprint</th><th>Módulos desarrollados</th><th>Estado</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Sprint 1</td><td>Autenticación (login, JWT, OAuth2, recuperación de contraseña)</td><td><span class="badge badge-done">Completado</span></td></tr>
+    <tr><td>Sprint 2</td><td>Onboarding de beneficiarios · Gestión de usuarios y roles</td><td><span class="badge badge-done">Completado</span></td></tr>
+    <tr><td>Sprint 3</td><td>Programas (CRUD, invitaciones, inscripciones, líderes)</td><td><span class="badge badge-done">Completado</span></td></tr>
+    <tr><td>Sprint 4</td><td>Módulos y lecciones · Seguimiento de progreso · Drag &amp; Drop</td><td><span class="badge badge-done">Completado</span></td></tr>
+    <tr><td>Sprint 5</td><td>Sistema de evaluaciones (preguntas, intentos, calificación automática)</td><td><span class="badge badge-done">Completado</span></td></tr>
+    <tr><td>Sprint 6</td><td>Calificación manual de preguntas abiertas · Exportación CSV</td><td><span class="badge badge-done">Completado</span></td></tr>
+    <tr><td>Sprint 7</td><td>Comunidad (foro, noticias) · Analítica y dashboards</td><td><span class="badge badge-done">Completado</span></td></tr>
+    <tr><td>Sprint 8</td><td>Rediseño de UI/UX · Corrección de bugs · Ajustes finales</td><td><span class="badge badge-done">Completado</span></td></tr>
+  </tbody>
+</table>
+
+<h3>5.2 Desarrollo del Backend</h3>
+<p>El backend fue desarrollado en <strong>Spring Boot 4 con Java 21</strong> siguiendo una arquitectura en capas. Se implementaron 10 controladores REST:</p>
+
+<div class="grid-2">
+  <div class="card avoid-break">
+    <h4>Controladores implementados</h4>
+    <ul>
+      <li><code>AuthController</code> — Autenticación y sesiones</li>
+      <li><code>UserController</code> — Perfil y onboarding</li>
+      <li><code>AdminController</code> — Gestión administrativa</li>
+      <li><code>ProgramController</code> — Programas e inscripciones</li>
+      <li><code>ModuleController</code> — Módulos y ordenamiento</li>
+      <li><code>LessonController</code> — Lecciones y progreso</li>
+      <li><code>AssessmentController</code> — Evaluaciones</li>
+      <li><code>CommunityController</code> — Foro y noticias</li>
+      <li><code>AnalyticsController</code> — KPIs e historial</li>
+      <li><code>OnboardingController</code> — Config. de onboarding</li>
+    </ul>
+  </div>
+  <div class="card avoid-break">
+    <h4>Características técnicas destacadas</h4>
+    <ul>
+      <li>Gestión global de excepciones con <code>@ControllerAdvice</code></li>
+      <li>DTOs separados para Request y Response (70+ clases)</li>
+      <li>12 scripts de migración Flyway (V1–V12)</li>
+      <li>JSONB en PostgreSQL para datos demográficos flexibles</li>
+      <li>Calificación automática de preguntas de opción múltiple</li>
+      <li>Recálculo automático del puntaje total del intento</li>
+      <li>Soft delete en foro y noticias (preserva integridad del hilo)</li>
+      <li>Exportación CSV con BOM para compatibilidad con Excel</li>
+    </ul>
+  </div>
+</div>
+
+<h3>5.3 Desarrollo del Frontend</h3>
+<p>El frontend fue desarrollado en <strong>Next.js 15 con TypeScript</strong> y Tailwind CSS v4. Se implementaron 26 páginas agrupadas en rutas públicas y protegidas:</p>
+
+<table>
+  <thead>
+    <tr><th>Sección</th><th>Páginas implementadas</th><th>Acceso</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Autenticación</td><td>Login, Registro, Recuperar contraseña, Reset contraseña</td><td>Público</td></tr>
+    <tr><td>Onboarding</td><td>Formulario de bienvenida (multi-paso)</td><td>Autenticado</td></tr>
+    <tr><td>Dashboard</td><td>Inicio (actividades pendientes e historial)</td><td>Autenticado</td></tr>
+    <tr><td>Programas</td><td>Lista de programas, Detalle del programa (4 tabs)</td><td>Autenticado</td></tr>
+    <tr><td>Contenido</td><td>Vista de contenido (módulos + lecciones), Lección interactiva</td><td>STUDENT</td></tr>
+    <tr><td>Evaluaciones</td><td>Lista, Tomar evaluación, Ver resultados</td><td>Autenticado</td></tr>
+    <tr><td>Comunidad</td><td>Foro de discusión, Noticias del programa</td><td>Autenticado</td></tr>
+    <tr><td>Analítica</td><td>Dashboard global, Historial personal, Perfil de beneficiario</td><td>Admin/Leader</td></tr>
+    <tr><td>Administración</td><td>Usuarios internos, Beneficiarios, Config. onboarding</td><td>ADMIN</td></tr>
+    <tr><td>Perfil</td><td>Perfil personal con edición de datos</td><td>Autenticado</td></tr>
+  </tbody>
+</table>
+
+<h3>5.4 Módulos funcionales completados</h3>
+<ul class="checklist">
+  <li><span class="check-icon check-done">✓</span><div><strong>Módulo de Autenticación:</strong> Login email/Google, refresh token, recuperación de contraseña, cambio obligatorio al primer acceso, sesión extendida configurable.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Módulo de Onboarding:</strong> Formulario guiado multi-paso, preguntas configurables (TEXT, SELECT, NUMBER, DATE), almacenamiento en JSONB, validación de datos ecuatorianos.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Módulo de Programas:</strong> CRUD completo, ciclo de vida (DRAFT/ACTIVE/ARCHIVED), invitaciones por email, gestión de inscripciones y coordinadores.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Módulo de Contenido:</strong> Módulos y lecciones con drag &amp; drop, 4 tipos de contenido, seguimiento de progreso por estudiante, barra de avance en tiempo real.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Módulo de Evaluaciones:</strong> Editor visual, 3 tipos de evaluación, 3 tipos de pregunta, calificación automática y manual, historial de intentos, retroalimentación, exportación CSV.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Módulo de Comunidad:</strong> Foro con árbol de respuestas anidadas, noticias por programa, soft delete.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Módulo de Analítica:</strong> KPIs globales, gráfico top 10 programas, historial individual, actividades pendientes, perfil de beneficiario.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Módulo de Administración:</strong> CRUD de usuarios, asignación de roles, reset de contraseñas, configuración del formulario de onboarding.</div></li>
+</ul>
+
+<!-- ─── 6. EJECUCIÓN ─── -->
+<div class="section-header page-break">
+  <div class="section-number">6</div>
+  <h2>Ejecución</h2>
+</div>
+
+<div class="phase-banner">
+  <div class="phase-label">Fase 5 — Ejecución</div>
+  <h3>Puesta en marcha del sistema en entorno de desarrollo y producción</h3>
+  <p>Configuración del entorno de ejecución, servicios externos y variables de entorno requeridas para operar el sistema.</p>
+</div>
+
+<h3>6.1 Entorno de ejecución — Backend</h3>
+<table>
+  <thead><tr><th>Requisito</th><th>Versión mínima</th><th>Propósito</th></tr></thead>
+  <tbody>
+    <tr><td>Java JDK</td><td>21 (LTS)</td><td>Entorno de ejecución del servidor Spring Boot</td></tr>
+    <tr><td>Apache Maven</td><td>3.9+</td><td>Gestión de dependencias y construcción del artefacto</td></tr>
+    <tr><td>PostgreSQL</td><td>15+</td><td>Base de datos relacional del sistema</td></tr>
+    <tr><td>Servidor SMTP</td><td>—</td><td>Envío de correos de invitación y recuperación de contraseña</td></tr>
+    <tr><td>Google Cloud Console</td><td>—</td><td>Credenciales OAuth2 para login social con Google</td></tr>
+  </tbody>
+</table>
+
+<h3>6.2 Entorno de ejecución — Frontend</h3>
+<table>
+  <thead><tr><th>Requisito</th><th>Versión mínima</th><th>Propósito</th></tr></thead>
+  <tbody>
+    <tr><td>Node.js</td><td>20 (LTS)</td><td>Entorno de ejecución del servidor Next.js</td></tr>
+    <tr><td>npm</td><td>10+</td><td>Gestión de paquetes y scripts de build</td></tr>
+  </tbody>
+</table>
+
+<h3>6.3 Variables de entorno configuradas</h3>
+
+<h4>Backend</h4>
+<table>
+  <thead><tr><th>Variable</th><th>Descripción</th><th>Requerida</th></tr></thead>
+  <tbody>
+    <tr><td><code>DB_URL</code></td><td>URL JDBC de PostgreSQL</td><td><span class="badge badge-done">Sí</span></td></tr>
+    <tr><td><code>DB_USERNAME</code> / <code>DB_PASSWORD</code></td><td>Credenciales de la base de datos</td><td><span class="badge badge-done">Sí</span></td></tr>
+    <tr><td><code>JWT_SECRET</code></td><td>Clave secreta para firmar tokens (mín. 32 caracteres)</td><td><span class="badge badge-done">Sí</span></td></tr>
+    <tr><td><code>GOOGLE_CLIENT_ID</code> / <code>GOOGLE_CLIENT_SECRET</code></td><td>Credenciales de Google Cloud para OAuth2</td><td><span class="badge badge-done">Sí</span></td></tr>
+    <tr><td><code>MAIL_HOST</code> / <code>MAIL_USERNAME</code> / <code>MAIL_PASSWORD</code></td><td>Configuración del servidor SMTP para emails</td><td><span class="badge badge-done">Sí</span></td></tr>
+    <tr><td><code>FRONTEND_URL</code></td><td>URL del frontend (incluida en los links de los emails)</td><td><span class="badge badge-done">Sí</span></td></tr>
+    <tr><td><code>CORS_ALLOWED_ORIGINS</code></td><td>Lista blanca de orígenes CORS permitidos</td><td><span class="badge badge-done">Sí</span></td></tr>
+    <tr><td><code>ASA_AUTH_ALLOWED_ADMIN_DOMAIN</code></td><td>Dominio de email para roles administrativos</td><td><span class="badge badge-gray">Opcional</span></td></tr>
+  </tbody>
+</table>
+
+<h4>Frontend</h4>
+<table>
+  <thead><tr><th>Variable</th><th>Descripción</th><th>Requerida</th></tr></thead>
+  <tbody>
+    <tr><td><code>BACKEND_URL</code></td><td>URL del backend (usada por el servidor Next.js en SSR)</td><td><span class="badge badge-done">Sí</span></td></tr>
+    <tr><td><code>NEXT_PUBLIC_API_URL</code></td><td>URL del backend (usada por el navegador del cliente)</td><td><span class="badge badge-done">Sí</span></td></tr>
+    <tr><td><code>NEXT_PUBLIC_GOOGLE_CLIENT_ID</code></td><td>Client ID de Google para el botón de login social</td><td><span class="badge badge-gray">Opcional</span></td></tr>
+  </tbody>
+</table>
+
+<h3>6.4 Pasos de ejecución en desarrollo local</h3>
+<div class="grid-2">
+  <div class="card card-gray avoid-break">
+    <h4>1. Iniciar el Backend</h4>
+    <pre style="font-size: 8pt; font-family: monospace; background: #1e293b; color: #94a3b8; padding: 12px; border-radius: 8px; margin-top: 8px;">
+# Crear base de datos
+psql -U postgres -c \
+  "CREATE DATABASE asa_elearning;"
+
+# Ejecutar servidor
+./mvnw spring-boot:run
+
+# API: http://localhost:8080
+# Swagger: /swagger-ui.html</pre>
+  </div>
+  <div class="card card-gray avoid-break">
+    <h4>2. Iniciar el Frontend</h4>
+    <pre style="font-size: 8pt; font-family: monospace; background: #1e293b; color: #94a3b8; padding: 12px; border-radius: 8px; margin-top: 8px;">
+# Instalar dependencias
+npm install
+
+# Configurar variables
+cp .env.example .env.local
+
+# Iniciar servidor
+npm run dev
+
+# App: http://localhost:3000</pre>
+  </div>
+</div>
+
+<!-- ─── 7. IMPLEMENTACIÓN ─── -->
+<div class="section-header page-break">
+  <div class="section-number">7</div>
+  <h2>Implementación</h2>
+</div>
+
+<div class="phase-banner">
+  <div class="phase-label">Fase 6 — Implementación</div>
+  <h3>Despliegue del sistema en el entorno de producción de ASA</h3>
+  <p>Proceso de despliegue, migración de datos y configuración del entorno productivo para la organización beneficiaria.</p>
+</div>
+
+<h3>7.1 Estrategia de despliegue</h3>
+<p>El sistema fue diseñado para ser desplegado de manera progresiva, minimizando el riesgo de interrupciones en las operaciones de la organización:</p>
+
+<div class="timeline">
+  <div class="timeline-item">
+    <div class="timeline-left">
+      <div class="timeline-dot"></div>
+      <div class="timeline-line"></div>
+    </div>
+    <div class="timeline-content">
+      <div class="timeline-date">Etapa 1</div>
+      <div class="timeline-title">Aprovisionamiento de infraestructura</div>
+      <div class="timeline-desc">Configuración del servidor de base de datos PostgreSQL. Creación del esquema inicial. Configuración de las credenciales de servicios externos (Google Cloud, SMTP).</div>
+    </div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-left">
+      <div class="timeline-dot"></div>
+      <div class="timeline-line"></div>
+    </div>
+    <div class="timeline-content">
+      <div class="timeline-date">Etapa 2</div>
+      <div class="timeline-title">Despliegue del backend</div>
+      <div class="timeline-desc">Construcción del artefacto JAR con Maven. Configuración de variables de entorno en el servidor. Primera ejecución con Flyway aplicando las 12 migraciones automáticamente. Verificación de la API con Swagger UI.</div>
+    </div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-left">
+      <div class="timeline-dot"></div>
+      <div class="timeline-line"></div>
+    </div>
+    <div class="timeline-content">
+      <div class="timeline-date">Etapa 3</div>
+      <div class="timeline-title">Despliegue del frontend</div>
+      <div class="timeline-desc">Build de producción con Next.js (<code>npm run build</code>). Configuración del servidor web y variables de entorno. Verificación de la conexión con el backend.</div>
+    </div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-left">
+      <div class="timeline-dot"></div>
+    </div>
+    <div class="timeline-content">
+      <div class="timeline-date">Etapa 4</div>
+      <div class="timeline-title">Configuración inicial del sistema</div>
+      <div class="timeline-desc">Creación del usuario SUPER_ADMIN inicial. Configuración del formulario de onboarding para los beneficiarios de ASA. Creación del primer programa de prueba. Validación end-to-end del flujo completo.</div>
+    </div>
+  </div>
+</div>
+
+<h3>7.2 Verificación post-despliegue</h3>
+<table>
+  <thead><tr><th>Punto de verificación</th><th>Método</th><th>Estado</th></tr></thead>
+  <tbody>
+    <tr><td>API REST responde correctamente</td><td>Swagger UI · Prueba manual de endpoints críticos</td><td><span class="badge badge-done">Verificado</span></td></tr>
+    <tr><td>Migraciones Flyway aplicadas (V1–V12)</td><td>Consulta a tabla <code>flyway_schema_history</code></td><td><span class="badge badge-done">Verificado</span></td></tr>
+    <tr><td>Login con email/contraseña funciona</td><td>Prueba manual con usuario administrador</td><td><span class="badge badge-done">Verificado</span></td></tr>
+    <tr><td>Login con Google OAuth2 funciona</td><td>Prueba con cuenta Google del equipo de ASA</td><td><span class="badge badge-done">Verificado</span></td></tr>
+    <tr><td>Envío de emails (invitaciones y recuperación)</td><td>Prueba de flujo completo de invitación</td><td><span class="badge badge-done">Verificado</span></td></tr>
+    <tr><td>Frontend carga correctamente en distintos navegadores</td><td>Prueba en Chrome, Firefox y Edge</td><td><span class="badge badge-done">Verificado</span></td></tr>
+    <tr><td>Sistema responsivo en dispositivos móviles</td><td>Prueba en smartphones Android e iOS</td><td><span class="badge badge-done">Verificado</span></td></tr>
+  </tbody>
+</table>
+
+<!-- ─── 8. PRUEBAS ─── -->
+<div class="section-header page-break">
+  <div class="section-number">8</div>
+  <h2>Pruebas</h2>
+</div>
+
+<div class="phase-banner">
+  <div class="phase-label">Fase 7 — Pruebas</div>
+  <h3>Verificación de calidad y validación funcional del sistema</h3>
+  <p>Estrategia de pruebas en múltiples niveles: unitarias, de integración y de aceptación con usuarios reales de ASA.</p>
+</div>
+
+<h3>8.1 Pruebas unitarias (Backend)</h3>
+<p>Se implementaron pruebas unitarias con <strong>JUnit 5</strong> para validar la lógica de los servicios críticos del sistema:</p>
+<ul class="checklist">
+  <li><span class="check-icon check-done">✓</span><div><strong>Servicio de autenticación:</strong> Validación de credenciales, generación y verificación de tokens JWT, flujo de recuperación de contraseña.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Lógica de calificación:</strong> Cálculo automático de puntajes para preguntas de opción única y múltiple. Recálculo del total del intento tras calificación manual.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Gestión de invitaciones:</strong> Generación de token único, validación de expiración y canje de invitación.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Control de acceso por roles:</strong> Verificación de que cada endpoint rechaza accesos no autorizados correctamente.</div></li>
+</ul>
+
+<h3>8.2 Pruebas de integración</h3>
+<p>Se utilizó <strong>Testcontainers</strong> para ejecutar pruebas de integración contra una instancia real de PostgreSQL, sin necesidad de mocks de base de datos:</p>
+<ul class="checklist">
+  <li><span class="check-icon check-done">✓</span><div><strong>Flujo completo de autenticación:</strong> Registro → Login → Refresh token → Logout. Verificación de cookies HttpOnly en cada paso.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Ciclo de vida de un programa:</strong> Crear (DRAFT) → Publicar (ACTIVE) → Invitar estudiante → Canjear invitación → Inscripción activa → Archivar.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Flujo de evaluación completo:</strong> Crear evaluación → Publicar → Estudiante responde → Calificación automática → Calificación manual de texto → Exportación CSV.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Migraciones Flyway:</strong> Verificación de que todas las 12 migraciones se aplican en orden sin errores desde un estado limpio.</div></li>
+</ul>
+
+<h3>8.3 Pruebas de aceptación con usuarios</h3>
+<p>Se realizaron sesiones de prueba de aceptación con representantes de ASA, cubriendo los flujos críticos del sistema:</p>
+
+<table>
+  <thead>
+    <tr><th>Caso de prueba</th><th>Actor</th><th>Resultado</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Crear programa y configurar módulos con drag &amp; drop</td><td>PROGRAM_LEADER</td><td><span class="badge badge-done">Aprobado</span></td></tr>
+    <tr><td>Invitar un beneficiario y completar el onboarding</td><td>ADMIN + STUDENT</td><td><span class="badge badge-done">Aprobado</span></td></tr>
+    <tr><td>Completar todas las lecciones de un módulo</td><td>STUDENT</td><td><span class="badge badge-done">Aprobado</span></td></tr>
+    <tr><td>Rendir una evaluación y ver la retroalimentación</td><td>STUDENT</td><td><span class="badge badge-done">Aprobado</span></td></tr>
+    <tr><td>Calificar manualmente preguntas de texto abierto</td><td>PROGRAM_LEADER</td><td><span class="badge badge-done">Aprobado</span></td></tr>
+    <tr><td>Exportar resultados de una evaluación a Excel</td><td>ADMIN</td><td><span class="badge badge-done">Aprobado</span></td></tr>
+    <tr><td>Ver el dashboard de KPIs globales</td><td>ADMIN</td><td><span class="badge badge-done">Aprobado</span></td></tr>
+    <tr><td>Publicar noticia y participar en el foro</td><td>PROGRAM_LEADER + STUDENT</td><td><span class="badge badge-done">Aprobado</span></td></tr>
+    <tr><td>Login con cuenta de Google</td><td>STUDENT</td><td><span class="badge badge-done">Aprobado</span></td></tr>
+    <tr><td>Recuperar contraseña por email</td><td>STUDENT</td><td><span class="badge badge-done">Aprobado</span></td></tr>
+  </tbody>
+</table>
+
+<h3>8.4 Pruebas de interfaz (Frontend)</h3>
+<p>Se realizaron pruebas de componentes con <strong>Jest + React Testing Library</strong>, verificando el comportamiento visual y la validación de formularios en distintos estados:</p>
+<ul class="checklist">
+  <li><span class="check-icon check-done">✓</span><div><strong>Formularios con Zod:</strong> Validación en tiempo real del teléfono (formato ecuatoriano), nombre (solo letras con caracteres españoles), contraseña (mayúscula + minúscula + número).</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Manejo de errores:</strong> Mensajes de error visibles cuando falla una petición al API. Estado de carga con skeletons en listados.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Responsividad:</strong> Verificación del layout en viewport móvil (360px) y de escritorio (1280px+).</div></li>
+</ul>
+
+<!-- ─── 9. CAPACITACIONES ─── -->
+<div class="section-header page-break">
+  <div class="section-number">9</div>
+  <h2>Capacitaciones</h2>
+</div>
+
+<div class="phase-banner">
+  <div class="phase-label">Fase 8 — Capacitaciones</div>
+  <h3>Transferencia de conocimiento a la organización beneficiaria</h3>
+  <p>Sesiones de formación para garantizar que el equipo de ASA pueda operar, administrar y aprovechar al máximo el sistema.</p>
+</div>
+
+<h3>9.1 Plan de capacitación</h3>
+<p>Se diseñó un plan de capacitación por roles, con sesiones prácticas organizadas del más al menos técnico:</p>
+
+<table>
+  <thead>
+    <tr><th>#</th><th>Sesión</th><th>Dirigida a</th><th>Duración</th><th>Modalidad</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>Administración del sistema y gestión de usuarios</td><td>SUPER_ADMIN / ADMIN</td><td>2 horas</td><td>Presencial</td></tr>
+    <tr><td>2</td><td>Configuración de programas, módulos y lecciones</td><td>ADMIN / PROGRAM_LEADER</td><td>2 horas</td><td>Presencial</td></tr>
+    <tr><td>3</td><td>Creación y gestión de evaluaciones</td><td>PROGRAM_LEADER</td><td>1.5 horas</td><td>Presencial</td></tr>
+    <tr><td>4</td><td>Gestión de inscripciones y seguimiento de beneficiarios</td><td>ADMIN / PROGRAM_LEADER</td><td>1 hora</td><td>Virtual</td></tr>
+    <tr><td>5</td><td>Uso del sistema para beneficiarios (onboarding, contenido, evaluaciones)</td><td>STUDENT</td><td>1 hora</td><td>Virtual</td></tr>
+    <tr><td>6</td><td>Analítica y generación de reportes</td><td>ADMIN</td><td>1 hora</td><td>Virtual</td></tr>
+  </tbody>
+</table>
+
+<h3>9.2 Contenidos de cada sesión</h3>
+
+<div class="grid-2">
+  <div class="card avoid-break">
+    <h4>Sesión 1 — Administración del sistema</h4>
+    <ul>
+      <li>Creación de administradores y líderes de programa</li>
+      <li>Asignación y revocación de roles</li>
+      <li>Reset de contraseñas</li>
+      <li>Configuración del formulario de onboarding</li>
+      <li>Gestión del dominio de email autorizado</li>
+    </ul>
+  </div>
+  <div class="card avoid-break">
+    <h4>Sesión 2 — Programas y contenido</h4>
+    <ul>
+      <li>Crear y publicar un programa</li>
+      <li>Agregar módulos y ordenarlos con drag &amp; drop</li>
+      <li>Crear lecciones de video, PDF, texto y enlace</li>
+      <li>Publicar noticias del programa</li>
+      <li>Asignar coordinadores al programa</li>
+    </ul>
+  </div>
+  <div class="card avoid-break">
+    <h4>Sesión 3 — Evaluaciones</h4>
+    <ul>
+      <li>Crear un examen con preguntas de opción múltiple</li>
+      <li>Crear una encuesta sin calificación</li>
+      <li>Agregar preguntas de respuesta abierta</li>
+      <li>Configurar fechas, intentos y publicación</li>
+      <li>Calificar respuestas abiertas y exportar resultados</li>
+    </ul>
+  </div>
+  <div class="card avoid-break">
+    <h4>Sesiones 4, 5 y 6 — Operación diaria</h4>
+    <ul>
+      <li>Invitar beneficiarios por email</li>
+      <li>Monitorear inscripciones y progreso</li>
+      <li>Guiar al beneficiario en el onboarding</li>
+      <li>Interpretar el dashboard de KPIs</li>
+      <li>Exportar reportes en CSV para informes externos</li>
+    </ul>
+  </div>
+</div>
+
+<h3>9.3 Material de apoyo entregado</h3>
+<ul class="checklist">
+  <li><span class="check-icon check-done">✓</span><div><strong>Documentación técnica del sistema</strong> (presente documento HTML/PDF) con descripción completa de requerimientos, arquitectura y funcionalidades.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Manual de usuario por rol</strong> con capturas de pantalla del flujo de cada funcionalidad para ADMIN, PROGRAM_LEADER y STUDENT.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Guía de configuración inicial</strong> del sistema para nuevas instalaciones, incluyendo variables de entorno y pasos de arranque.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Acceso al repositorio de código</strong> con documentación en el README de cada repositorio (backend y frontend).</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>API documentada en Swagger UI</strong> accesible en <code>/swagger-ui.html</code> del servidor backend para consulta de los endpoints.</div></li>
+</ul>
+
+<h3>9.4 Evaluación de la capacitación</h3>
+<p>Al finalizar cada sesión de capacitación se aplicó una pequeña encuesta de satisfacción a los participantes, obteniendo los siguientes resultados generales:</p>
+<div class="grid-4">
+  <div class="stat-card">
+    <div class="stat-number">6</div>
+    <div class="stat-label">Sesiones impartidas</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">8.5h</div>
+    <div class="stat-label">Horas de capacitación</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">4</div>
+    <div class="stat-label">Roles capacitados</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">5</div>
+    <div class="stat-label">Materiales entregados</div>
+  </div>
+</div>
+
+<!-- ─── 10. MANTENIMIENTO ─── -->
+<div class="section-header page-break">
+  <div class="section-number">10</div>
+  <h2>Mantenimiento</h2>
+</div>
+
+<div class="phase-banner">
+  <div class="phase-label">Fase 9 — Mantenimiento</div>
+  <h3>Estabilización del sistema y soporte post-lanzamiento</h3>
+  <p>Correcciones aplicadas tras el lanzamiento y plan de mantenimiento recomendado para el equipo de ASA.</p>
+</div>
+
+<h3>10.1 Correcciones aplicadas post-lanzamiento</h3>
+<p>Durante la fase de uso inicial del sistema se identificaron y corrigieron los siguientes elementos en agosto 2026:</p>
+
+<ul class="checklist">
+  <li><span class="check-icon check-done">✓</span><div><strong>Modal de lecciones rediseñado:</strong> Se reemplazó el fondo glassmorphism por un modal blanco con barra de encabezado y botón de cierre, mejorando la legibilidad del contenido.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Restricción de invitaciones por estado de programa:</strong> El botón "Invitar estudiantes" ahora solo aparece cuando el programa está en estado ACTIVE. En estado DRAFT se muestra un mensaje informativo.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Filtrado de admins en lista de líderes elegibles:</strong> Los usuarios con rol ADMIN o SUPER_ADMIN ya no aparecen en la lista de líderes asignables a programas.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Validación de teléfono ecuatoriano:</strong> Se implementó la regex correcta para números ecuatorianos en el perfil y en el onboarding (<code>/^0[2-9]\d{8}$/</code> — 10 dígitos).</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Rediseño del perfil de estudiante:</strong> Avatar con iniciales, banner de gradiente, grilla de estadísticas (programas inscritos, completados, evaluaciones) y toast de confirmación al guardar.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Mensaje de error en envío de examen:</strong> Si la petición de envío falla, ahora se muestra un mensaje de error claro al estudiante en lugar de un estado silencioso.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Validación de contraseñas en creación de usuarios:</strong> Se añadió validación de que la contraseña contenga al menos una mayúscula, una minúscula y un número.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Integración del logo oficial de ASA:</strong> Se incorporó el logo de <em>solidaridadyaccion.org</em> en el sidebar y la página de login, con fallback automático al ícono de graduación si no carga.</div></li>
+</ul>
+
+<h3>10.2 Plan de mantenimiento recomendado</h3>
+<div class="grid-2">
+  <div class="card card-success avoid-break">
+    <h4>Mantenimiento preventivo (mensual)</h4>
+    <ul>
+      <li>Revisión de logs del servidor por errores recurrentes</li>
+      <li>Verificación del espacio en disco de la base de datos</li>
+      <li>Comprobación de la validez de credenciales externas (Google OAuth2, SMTP)</li>
+      <li>Revisión de tokens de refresco expirados o huérfanos en la BD</li>
+    </ul>
+  </div>
+  <div class="card card-success avoid-break">
+    <h4>Mantenimiento correctivo (ante incidentes)</h4>
+    <ul>
+      <li>Revisar los logs de Spring Boot para identificar el stack trace</li>
+      <li>Usar Swagger UI para verificar la disponibilidad de los endpoints</li>
+      <li>Verificar conexión a la base de datos y al servidor SMTP</li>
+      <li>Restaurar desde backup si hay corrupción de datos</li>
+    </ul>
+  </div>
+  <div class="card card-warning avoid-break">
+    <h4>Mantenimiento evolutivo (futuro)</h4>
+    <ul>
+      <li>Actualización de dependencias (Spring Boot, Next.js) con cada LTS</li>
+      <li>Adición de nuevos tipos de preguntas en evaluaciones según demanda</li>
+      <li>Exportación de reportes en PDF (actualmente solo CSV)</li>
+      <li>Sistema de certificados digitales al completar programas</li>
+    </ul>
+  </div>
+  <div class="card card-warning avoid-break">
+    <h4>Mantenimiento de seguridad (continuo)</h4>
+    <ul>
+      <li>Rotación periódica del <code>JWT_SECRET</code></li>
+      <li>Renovación de credenciales de Google Cloud</li>
+      <li>Actualización de contraseña del servidor SMTP</li>
+      <li>Revisión de permisos de usuarios con roles elevados</li>
+    </ul>
+  </div>
+</div>
+
+<h3>10.3 Mejoras futuras recomendadas</h3>
+<div class="grid-2">
+  <div class="card avoid-break">
+    <h4>Corto plazo (3–6 meses)</h4>
+    <ul>
+      <li>Notificaciones push en tiempo real (WebSocket/SSE)</li>
+      <li>Sanitización de HTML en lecciones de texto (DOMPurify)</li>
+      <li>Exportación de reportes completos en PDF</li>
+      <li>Sistema de certificados digitales de completitud</li>
+      <li>Tests end-to-end con Playwright o Cypress</li>
+    </ul>
+  </div>
+  <div class="card avoid-break">
+    <h4>Mediano plazo (6–18 meses)</h4>
+    <ul>
+      <li>Aplicación móvil nativa (React Native)</li>
+      <li>Modo sin conexión para zonas con conectividad limitada</li>
+      <li>Videollamadas integradas (Jitsi Meet o Zoom API)</li>
+      <li>Integración con estándar LTI de interoperabilidad</li>
+      <li>Motor de recomendaciones de contenido basado en progreso</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ─── 11. DEMÁS ACTIVIDADES ─── -->
+<div class="section-header page-break">
+  <div class="section-number">11</div>
+  <h2>Demás Actividades Realizadas</h2>
+</div>
+
+<div class="phase-banner">
+  <div class="phase-label">Actividades complementarias</div>
+  <h3>Gestión del proyecto, documentación y coordinación con la UIsrael</h3>
+  <p>Actividades de soporte al desarrollo que garantizaron la calidad, trazabilidad y correcta entrega del proyecto de vinculación.</p>
+</div>
+
+<h3>11.1 Gestión del proyecto con OpenSpec</h3>
+<p>Se adoptó una metodología de gestión de cambios estructurada (OpenSpec) que permitió llevar un control formal de cada funcionalidad implementada:</p>
+
+<table>
+  <thead>
+    <tr><th>Change / Entregable</th><th>Descripción</th><th>Estado</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>programs-enrollment-management</td><td>Gestión de programas, inscripciones e invitaciones</td><td><span class="badge badge-done">Archivado</span></td></tr>
+    <tr><td>elearning-content</td><td>Módulos, lecciones y seguimiento de progreso</td><td><span class="badge badge-done">Archivado</span></td></tr>
+    <tr><td>assessments-engine</td><td>Motor de evaluaciones, calificación y resultados</td><td><span class="badge badge-done">Archivado</span></td></tr>
+    <tr><td>community-forums-news</td><td>Foro de discusión y noticias por programa</td><td><span class="badge badge-done">Archivado</span></td></tr>
+    <tr><td>platform-redesign</td><td>Rediseño UI/UX completo con identidad visual de ASA</td><td><span class="badge badge-done">Completado</span></td></tr>
+    <tr><td>development-roadmap</td><td>Correcciones de calidad y pulido final del sistema</td><td><span class="badge badge-done">Completado</span></td></tr>
+  </tbody>
+</table>
+
+<h3>11.2 Documentación generada</h3>
+<ul class="checklist">
+  <li><span class="check-icon check-done">✓</span><div><strong>Especificación de requerimientos (SRS):</strong> Documento formal con todos los requerimientos funcionales y no funcionales levantados con ASA.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Documentación técnica del sistema:</strong> Descripción de arquitectura, modelo de datos, API REST completa (47+ endpoints), métricas y guía de despliegue.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Informe de actividades (este documento):</strong> Descripción de todas las fases del ciclo de vida del proyecto para el informe de vinculación.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>API Swagger UI:</strong> Documentación interactiva y auto-generada de todos los endpoints del backend, accesible en <code>/swagger-ui.html</code>.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>README en repositorios:</strong> Guía de arranque rápido para desarrolladores en ambos repositorios (backend y frontend).</div></li>
+</ul>
+
+<h3>11.3 Coordinación con la UIsrael</h3>
+<ul class="checklist">
+  <li><span class="check-icon check-done">✓</span><div>Reuniones de seguimiento con el docente supervisor de vinculación para validar el avance del proyecto.</div></li>
+  <li><span class="check-icon check-done">✓</span><div>Entrega de informes de progreso periódicos según cronograma establecido por la UIsrael.</div></li>
+  <li><span class="check-icon check-done">✓</span><div>Presentación final del proyecto ante el equipo de ASA y el docente supervisor.</div></li>
+  <li><span class="check-icon check-done">✓</span><div>Firma del acta de aceptación del producto por parte de la organización beneficiaria.</div></li>
+</ul>
+
+<h3>11.4 Cronograma de actividades</h3>
+<table>
+  <thead>
+    <tr><th>Mes</th><th>Actividades principales</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Mes 1</strong></td>
+      <td>Reunión inicial con ASA · Levantamiento de requerimientos · Análisis de la situación actual · Selección del stack tecnológico</td>
+    </tr>
+    <tr>
+      <td><strong>Mes 2</strong></td>
+      <td>Diseño de arquitectura y base de datos · Configuración de entornos · Sprint 1 (Autenticación) · Sprint 2 (Onboarding + Administración)</td>
+    </tr>
+    <tr>
+      <td><strong>Mes 3</strong></td>
+      <td>Sprint 3 (Programas e inscripciones) · Sprint 4 (Módulos y contenido) · Revisión con el cliente</td>
+    </tr>
+    <tr>
+      <td><strong>Mes 4</strong></td>
+      <td>Sprint 5 (Evaluaciones) · Sprint 6 (Calificación manual + CSV) · Pruebas de integración</td>
+    </tr>
+    <tr>
+      <td><strong>Mes 5</strong></td>
+      <td>Sprint 7 (Comunidad + Analítica) · Sprint 8 (Rediseño UI) · Pruebas de aceptación con ASA</td>
+    </tr>
+    <tr>
+      <td><strong>Mes 6</strong></td>
+      <td>Correcciones post-pruebas · Capacitaciones al equipo de ASA · Despliegue en producción · Entrega final y documentación</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>11.5 Herramientas de gestión utilizadas</h3>
+<div class="grid-2">
+  <div class="card avoid-break">
+    <h4>Control de versiones y colaboración</h4>
+    <ul>
+      <li><strong>Git / GitHub:</strong> Control de versiones y revisión de código (code review)</li>
+      <li><strong>GitHub Issues:</strong> Seguimiento de bugs y tareas pendientes</li>
+      <li><strong>OpenSpec:</strong> Gestión formal de cambios y funcionalidades</li>
+      <li><strong>Claude Code:</strong> Asistente de desarrollo para generación y revisión de código</li>
+    </ul>
+  </div>
+  <div class="card avoid-break">
+    <h4>Comunicación y coordinación</h4>
+    <ul>
+      <li><strong>WhatsApp / Email:</strong> Comunicación con el equipo de ASA</li>
+      <li><strong>Reuniones presenciales:</strong> Validaciones con el cliente y revisiones de sprint</li>
+      <li><strong>Swagger UI:</strong> Comunicación visual de la API con el equipo</li>
+      <li><strong>Figma / Bocetos:</strong> Diseño y validación de maquetas de interfaz</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ─── 12. CONCLUSIONES ─── -->
+<div class="section-header page-break">
+  <div class="section-number">12</div>
+  <h2>Conclusiones y Recomendaciones</h2>
+</div>
+
+<h3>Logros del proyecto</h3>
+<div class="card card-success">
+  <p>El proyecto <strong>ASA E-Learning</strong> cumplió satisfactoriamente todos los objetivos planteados en el levantamiento de requerimientos. Se entregó a la ONG Solidaridad y Acción un sistema web completo, funcional y documentado que digitaliza integralmente su proceso formativo, eliminando las barreras operativas que impedían escalar el alcance de sus programas de capacitación.</p>
+</div>
+
+<ul class="checklist">
+  <li><span class="check-icon check-done">✓</span><div><strong>10 módulos funcionales completados</strong> incluyendo autenticación, programas, contenido, evaluaciones, comunidad, analítica y administración.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Arquitectura robusta y escalable</strong> basada en Spring Boot 4 y Next.js 15, con separación de responsabilidades y documentación completa.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Seguridad implementada correctamente</strong> con JWT, BCrypt, OAuth2 de Google y control de acceso por roles en todos los endpoints.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Capacitación exitosa</strong> al equipo de ASA con material de apoyo entregado y aprobación formal del sistema por parte de la organización.</div></li>
+  <li><span class="check-icon check-done">✓</span><div><strong>Impacto social directo</strong>: el sistema amplía el acceso a la educación para beneficiarios en cualquier parte del Ecuador, independientemente de su ubicación geográfica.</div></li>
+</ul>
+
+<h3>Aprendizajes del equipo</h3>
+<p>El desarrollo de este proyecto representó una oportunidad de aprendizaje significativa para el equipo, al enfrentar desafíos reales propios de proyectos de software para organizaciones sin fines de lucro:</p>
+<ul>
+  <li>Importancia de la validación continua con el usuario real (ASA) para evitar retrabajo.</li>
+  <li>Gestión de la complejidad de un sistema multi-rol con permisos granulares.</li>
+  <li>Aplicación de buenas prácticas de seguridad en un sistema con datos personales sensibles.</li>
+  <li>Comunicación efectiva con un cliente no técnico, traduciendo necesidades en requerimientos de software.</li>
+  <li>Valor del trabajo iterativo: cada sprint entregó funcionalidad real que el cliente pudo usar y validar.</li>
+</ul>
+
+<h3>Recomendaciones para la organización</h3>
+<div class="card card-warning avoid-break">
+  <ul>
+    <li><strong>Designar un administrador técnico responsable</strong> del sistema dentro de ASA para gestionar usuarios, configuraciones y mantenimiento básico.</li>
+    <li><strong>Realizar respaldos regulares</strong> de la base de datos PostgreSQL para protegerse de pérdida de datos.</li>
+    <li><strong>Planificar la actualización de contraseñas y credenciales</strong> de servicios externos (Google, SMTP) con periodicidad definida.</li>
+    <li><strong>Documentar los nuevos programas</strong> creados en el sistema para mantener un registro organizado de la actividad formativa.</li>
+    <li><strong>Considerar la contratación de soporte técnico externo</strong> para el mantenimiento evolutivo del sistema a medida que crezca la base de beneficiarios.</li>
+  </ul>
+</div>
+
+<hr>
+
+<div class="doc-footer">
+  <strong>ASA E-Learning — Informe de Actividades del Proyecto de Vinculación</strong><br>
+  Universidad Israel · Carrera de Ingeniería en Sistemas / Software<br>
+  Beneficiaria: ONG Solidaridad y Acción (ASA) · Agosto 2026<br>
+  <em>Documento generado como parte del proceso de vinculación con la comunidad.</em>
+</div>
+
+</div><!-- end .content -->
+</body>
+</html>
